@@ -1,0 +1,8 @@
+id,type,text1,text2,text3,text4,text5,notes
+gsr_arena_station,CUSTOM,"A rebuilt mining station that the Gladiator Society turned into an arena. Captains bring their fleets here to fight bounties, replays of famous battles and long wave fights for credits and prizes. The station has a dock, repair crews, a market and free storage for competitors.",,,,,
+gsr_harena,CUSTOM,"A dry desert world. The Gladiator Society's arena station orbits it.",,,,,
+gsr_night_fury,SHIP,"A fast frigate built for the arena. Its phase skimmer puts it behind slower ships before they can turn, and its paired hardpoints hit hard for a hull this small. The Gladiator Society gives it only to winners.",,,,,
+gsr_samurai,SHIP,"A heavy destroyer built around four medium ballistic mounts. Its system, It's Time!, doubles the rate of fire of every ballistic weapon for a few seconds and cuts their flux cost in half. The Gladiator Society gives it only to winners.",,,,,
+gsr_cosmic_paragon,SHIP,"A Paragon hull rebuilt by the Gladiator Society with more armor, more flux and a burn drive no Paragon should carry. It is not a Cabal ship, and not cosmic either. It is the Society's top prize.",,,,,
+gsr_bushido,SHIP_SYSTEM,"Overdrives the ammunition feed of every ballistic weapon and the engines at once, and fires a spread of flares.",Offensive,"Ballistic weapons fire faster for less flux, and the ship moves faster.",,"Ballistic rate of fire +{{100%}}, ballistic flux use -{{50%}}, top speed +{{40}} for {{5}} seconds.",
+gsr_cosmic_drive,SHIP_SYSTEM,"A burn drive fitted to a battleship. Provides a large speed boost for a fixed time. Collisions can cause a flameout while it is active.",Movement,"Provides a large speed boost.",,"Top speed +{{250}} for {{5}} seconds.",

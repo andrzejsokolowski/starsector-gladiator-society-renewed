@@ -1,0 +1,806 @@
+{
+  "prizes": [
+    {
+      "id": "night_fury",
+      "name": "Night Fury",
+      "description": "A fast unique frigate with a phase skimmer.",
+      "item": {
+        "type": "ship",
+        "id": "gsr_night_fury_Assault"
+      }
+    },
+    {
+      "id": "samurai",
+      "name": "Samurai",
+      "description": "A heavy unique destroyer whose system doubles ballistic rate of fire.",
+      "item": {
+        "type": "ship",
+        "id": "gsr_samurai_Standard"
+      }
+    },
+    {
+      "id": "cosmic_paragon",
+      "name": "Cosmic Paragon",
+      "description": "The Gladiator Society's top prize: a rebuilt Paragon with a burn drive.",
+      "item": {
+        "type": "ship",
+        "id": "gsr_cosmic_paragon_Standard"
+      }
+    },
+    {
+      "id": "sw_tartarus",
+      "name": "Tartarus LRM Launcher",
+      "description": "A Superweapons Arsenal weapon (rarity 0.6).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_tartarus",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_terror",
+      "name": "Terror MRM Battery",
+      "description": "A Superweapons Arsenal weapon (rarity 0.6).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_terror",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_prismdriver",
+      "name": "X9 Prism Driver",
+      "description": "A Superweapons Arsenal weapon (rarity 0.6).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_prismdriver",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_tesla_coil",
+      "name": "Xatrix Tesla Coil",
+      "description": "A Superweapons Arsenal weapon (rarity 0.6).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_tesla_coil",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_fusionbeam",
+      "name": "Supercharged Fusion Beam",
+      "description": "A Superweapons Arsenal weapon (rarity 0.5).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_fusionbeam",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_gauss",
+      "name": "MX Gauss Cannon",
+      "description": "A Superweapons Arsenal weapon (rarity 0.5).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_gauss",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_photonlense",
+      "name": "Photon Lens",
+      "description": "A Superweapons Arsenal weapon (rarity 0.5).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_photonlense",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_lightspear",
+      "name": "Light Spear Accelerator",
+      "description": "A Superweapons Arsenal weapon (rarity 0.4).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_lightspear",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_devastator",
+      "name": "Devastator Lance",
+      "description": "A Superweapons Arsenal weapon (rarity 0.4).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_devastator",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_railgun",
+      "name": "Electromagnetic Railgun",
+      "description": "A Superweapons Arsenal weapon (rarity 0.4).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_railgun",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_hyperpulse",
+      "name": "Hyperpulse Repeater",
+      "description": "A Superweapons Arsenal weapon (rarity 0.4).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_hyperpulse",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_novax",
+      "name": "NovaX Defense System",
+      "description": "A Superweapons Arsenal weapon (rarity 0.4).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_novax",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_phalanx",
+      "name": "Phalanx Particle Cannon",
+      "description": "A Superweapons Arsenal weapon (rarity 0.3).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_phalanx",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_plasmastorm",
+      "name": "Plasma Storm",
+      "description": "A Superweapons Arsenal weapon (rarity 0.3).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_plasmastorm",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_bfg",
+      "name": "BFG-Ultra",
+      "description": "A Superweapons Arsenal weapon (rarity 0.3).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_bfg",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_blackhole",
+      "name": "GR-890 Black Hole Generator",
+      "description": "A Superweapons Arsenal weapon (rarity 0.25).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_blackhole",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_supernova",
+      "name": "XC-T45 Supernova Launcher",
+      "description": "A Superweapons Arsenal weapon (rarity 0.25).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_supernova",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_reflective_shield",
+      "name": "WM-70 Reflective Shield",
+      "description": "A Superweapons Arsenal weapon (rarity 0.25).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_reflective_shield",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_clustertorpedo",
+      "name": "XC-T61 Cluster Torpedo",
+      "description": "A Superweapons Arsenal weapon (rarity 0.25).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_clustertorpedo",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_lightning_storm",
+      "name": "Lightning Storm Generator",
+      "description": "A Superweapons Arsenal weapon (rarity 0.25).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_lightning_storm",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_positronlens",
+      "name": "Positron Lens",
+      "description": "A Superweapons Arsenal weapon (rarity 0.2).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_positronlens",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_flash",
+      "name": "Z950 Flash",
+      "description": "A Superweapons Arsenal weapon (rarity 0.2).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_flash",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "sw_annihilator",
+      "name": "Annihilator Hyperlance",
+      "description": "A Superweapons Arsenal weapon (rarity 0.2).",
+      "item": {
+        "type": "weapon",
+        "id": "sw_annihilator",
+        "count": 1,
+        "requiresMod": "superweapons"
+      }
+    },
+    {
+      "id": "item_pristine_nanoforge",
+      "name": "Pristine Nanoforge",
+      "description": "A colony item.",
+      "item": {
+        "type": "special",
+        "id": "pristine_nanoforge"
+      }
+    },
+    {
+      "id": "item_corrupted_nanoforge",
+      "name": "Corrupted Nanoforge",
+      "description": "A colony item.",
+      "item": {
+        "type": "special",
+        "id": "corrupted_nanoforge"
+      }
+    },
+    {
+      "id": "item_synchrotron",
+      "name": "Synchrotron Core",
+      "description": "A colony item.",
+      "item": {
+        "type": "special",
+        "id": "synchrotron"
+      }
+    },
+    {
+      "id": "item_orbital_fusion_lamp",
+      "name": "Orbital Fusion Lamp",
+      "description": "A colony item.",
+      "item": {
+        "type": "special",
+        "id": "orbital_fusion_lamp"
+      }
+    },
+    {
+      "id": "item_coronal_portal",
+      "name": "Hypershunt Tap",
+      "description": "A colony item.",
+      "item": {
+        "type": "special",
+        "id": "coronal_portal"
+      }
+    },
+    {
+      "id": "item_mantle_bore",
+      "name": "Autonomous Mantle Bore",
+      "description": "A colony item.",
+      "item": {
+        "type": "special",
+        "id": "mantle_bore"
+      }
+    },
+    {
+      "id": "item_catalytic_core",
+      "name": "Catalytic Core",
+      "description": "A colony item.",
+      "item": {
+        "type": "special",
+        "id": "catalytic_core"
+      }
+    },
+    {
+      "id": "item_soil_nanites",
+      "name": "Soil Nanites",
+      "description": "A colony item.",
+      "item": {
+        "type": "special",
+        "id": "soil_nanites"
+      }
+    },
+    {
+      "id": "item_biofactory_embryo",
+      "name": "Biofactory Embryo",
+      "description": "A colony item.",
+      "item": {
+        "type": "special",
+        "id": "biofactory_embryo"
+      }
+    },
+    {
+      "id": "item_fullerene_spool",
+      "name": "Fullerene Spool",
+      "description": "A colony item.",
+      "item": {
+        "type": "special",
+        "id": "fullerene_spool"
+      }
+    },
+    {
+      "id": "item_plasma_dynamo",
+      "name": "Plasma Dynamo",
+      "description": "A colony item.",
+      "item": {
+        "type": "special",
+        "id": "plasma_dynamo"
+      }
+    },
+    {
+      "id": "item_cryoarithmetic_engine",
+      "name": "Cryoarithmetic Engine",
+      "description": "A colony item.",
+      "item": {
+        "type": "special",
+        "id": "cryoarithmetic_engine"
+      }
+    },
+    {
+      "id": "item_drone_replicator",
+      "name": "Combat Drone Replicator",
+      "description": "A colony item.",
+      "item": {
+        "type": "special",
+        "id": "drone_replicator"
+      }
+    },
+    {
+      "id": "item_dealmaker_holosuite",
+      "name": "Dealmaker Holosuite",
+      "description": "A colony item.",
+      "item": {
+        "type": "special",
+        "id": "dealmaker_holosuite"
+      }
+    }
+  ],
+  "pools": {
+    "blueprints_low": [
+      {
+        "type": "ship_bp",
+        "id": "lasher"
+      },
+      {
+        "type": "ship_bp",
+        "id": "wolf"
+      },
+      {
+        "type": "ship_bp",
+        "id": "kite"
+      },
+      {
+        "type": "ship_bp",
+        "id": "hound"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "lightac"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "lightmg"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "vulcan"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "lightmortar"
+      },
+      {
+        "type": "fighter_bp",
+        "id": "talon_wing"
+      },
+      {
+        "type": "fighter_bp",
+        "id": "piranha_wing"
+      },
+      {
+        "type": "fighter_bp",
+        "id": "wasp_wing"
+      }
+    ],
+    "blueprints_mid": [
+      {
+        "type": "ship_bp",
+        "id": "hammerhead"
+      },
+      {
+        "type": "ship_bp",
+        "id": "sunder"
+      },
+      {
+        "type": "ship_bp",
+        "id": "enforcer"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "heavyac"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "heavymg"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "arbalest"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "hveldriver"
+      },
+      {
+        "type": "fighter_bp",
+        "id": "broadsword_wing"
+      },
+      {
+        "type": "fighter_bp",
+        "id": "dagger_wing"
+      },
+      {
+        "type": "fighter_bp",
+        "id": "gladius_wing"
+      }
+    ],
+    "blueprints_high": [
+      {
+        "type": "ship_bp",
+        "id": "eagle"
+      },
+      {
+        "type": "ship_bp",
+        "id": "falcon"
+      },
+      {
+        "type": "ship_bp",
+        "id": "venture"
+      },
+      {
+        "type": "ship_bp",
+        "id": "aurora"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "gauss"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "mjolnir"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "hellbore"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "mark9"
+      },
+      {
+        "type": "fighter_bp",
+        "id": "thunder_wing"
+      },
+      {
+        "type": "fighter_bp",
+        "id": "longbow_wing"
+      },
+      {
+        "type": "fighter_bp",
+        "id": "claw_wing"
+      }
+    ],
+    "blueprints_capital": [
+      {
+        "type": "ship_bp",
+        "id": "onslaught"
+      },
+      {
+        "type": "ship_bp",
+        "id": "paragon"
+      },
+      {
+        "type": "ship_bp",
+        "id": "astral"
+      },
+      {
+        "type": "ship_bp",
+        "id": "legion"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "tachyonlance"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "gigacannon"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "plasma"
+      },
+      {
+        "type": "weapon_bp",
+        "id": "devastator"
+      },
+      {
+        "type": "fighter_bp",
+        "id": "trident_wing"
+      },
+      {
+        "type": "fighter_bp",
+        "id": "xyphos_wing"
+      },
+      {
+        "type": "fighter_bp",
+        "id": "cobra_wing"
+      }
+    ],
+    "colony_items": [
+      {
+        "type": "special",
+        "id": "corrupted_nanoforge"
+      },
+      {
+        "type": "special",
+        "id": "synchrotron"
+      },
+      {
+        "type": "special",
+        "id": "orbital_fusion_lamp"
+      },
+      {
+        "type": "special",
+        "id": "mantle_bore"
+      },
+      {
+        "type": "special",
+        "id": "catalytic_core"
+      },
+      {
+        "type": "special",
+        "id": "soil_nanites"
+      },
+      {
+        "type": "special",
+        "id": "biofactory_embryo"
+      },
+      {
+        "type": "special",
+        "id": "fullerene_spool"
+      },
+      {
+        "type": "special",
+        "id": "plasma_dynamo"
+      },
+      {
+        "type": "special",
+        "id": "cryoarithmetic_engine"
+      },
+      {
+        "type": "special",
+        "id": "drone_replicator"
+      },
+      {
+        "type": "special",
+        "id": "dealmaker_holosuite"
+      }
+    ],
+    "ai_cores": [
+      {
+        "type": "commodity",
+        "id": "alpha_core"
+      },
+      {
+        "type": "commodity",
+        "id": "beta_core",
+        "count": 2
+      },
+      {
+        "type": "commodity",
+        "id": "gamma_core",
+        "count": 3
+      }
+    ],
+    "superweapons_easy": [
+      {
+        "type": "weapon",
+        "id": "sw_tartarus",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_terror",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_prismdriver",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_tesla_coil",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_fusionbeam",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_gauss",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_photonlense",
+        "requiresMod": "superweapons"
+      }
+    ],
+    "superweapons_hard": [
+      {
+        "type": "weapon",
+        "id": "sw_phalanx",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_plasmastorm",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_bfg",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_blackhole",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_supernova",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_reflective_shield",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_clustertorpedo",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_lightning_storm",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_positronlens",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_flash",
+        "requiresMod": "superweapons"
+      },
+      {
+        "type": "weapon",
+        "id": "sw_annihilator",
+        "requiresMod": "superweapons"
+      }
+    ],
+    "omega_weapons": [
+      {
+        "type": "weapon",
+        "id": "minipulser"
+      },
+      {
+        "type": "weapon",
+        "id": "shockrepeater"
+      },
+      {
+        "type": "weapon",
+        "id": "riftlance"
+      },
+      {
+        "type": "weapon",
+        "id": "riftbeam"
+      },
+      {
+        "type": "weapon",
+        "id": "cryoflux"
+      },
+      {
+        "type": "weapon",
+        "id": "cryoblaster"
+      },
+      {
+        "type": "weapon",
+        "id": "disintegrator"
+      },
+      {
+        "type": "weapon",
+        "id": "riftcascade"
+      },
+      {
+        "type": "weapon",
+        "id": "vpdriver"
+      },
+      {
+        "type": "weapon",
+        "id": "realitydisruptor"
+      },
+      {
+        "type": "weapon",
+        "id": "amsrm"
+      },
+      {
+        "type": "weapon",
+        "id": "resonatormrm"
+      },
+      {
+        "type": "weapon",
+        "id": "rifttorpedo"
+      }
+    ]
+  }
+}

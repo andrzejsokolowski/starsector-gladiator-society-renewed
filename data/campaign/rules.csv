@@ -1,0 +1,3 @@
+id,trigger,conditions,script,text,options,notes
+gsr_arenaOption,PopulateOptions,$id == gsr_arena_station,,,"5:gsr_openArena:Enter the arena",Own PopulateOptions rule: an option on a rule that fires FireAll PopulateOptions is wiped.
+gsr_arenaOpen,DialogOptionSelected,$option == gsr_openArena,GsrOpenArena,,,

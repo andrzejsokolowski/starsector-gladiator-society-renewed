@@ -1,0 +1,596 @@
+{
+  "factions": [
+    {
+      "id": "hegemony"
+    },
+    {
+      "id": "tritachyon"
+    },
+    {
+      "id": "persean"
+    },
+    {
+      "id": "sindrian_diktat"
+    },
+    {
+      "id": "luddic_church"
+    },
+    {
+      "id": "luddic_path"
+    },
+    {
+      "id": "pirates"
+    },
+    {
+      "id": "independent"
+    },
+    {
+      "id": "lions_guard"
+    },
+    {
+      "id": "diableavionics"
+    },
+    {
+      "id": "interstellarimperium"
+    },
+    {
+      "id": "dassault_mikoyan"
+    },
+    {
+      "id": "vic"
+    },
+    {
+      "id": "mayasura"
+    },
+    {
+      "id": "tahlan_legioinfernalis"
+    },
+    {
+      "id": "blade_breakers"
+    },
+    {
+      "id": "SCY"
+    },
+    {
+      "id": "shadow_industry"
+    },
+    {
+      "id": "tiandong"
+    },
+    {
+      "id": "apex_design"
+    },
+    {
+      "id": "HSI"
+    },
+    {
+      "id": "star_federation"
+    },
+    {
+      "id": "uaf"
+    },
+    {
+      "id": "knights_of_ludd"
+    },
+    {
+      "id": "navarchy_of_tania"
+    },
+    {
+      "id": "ironshell"
+    },
+    {
+      "id": "vri"
+    },
+    {
+      "id": "blackrock_driveyards"
+    },
+    {
+      "id": "valkyrian"
+    },
+    {
+      "id": "ora"
+    },
+    {
+      "id": "kesteven"
+    },
+    {
+      "id": "mayorate"
+    },
+    {
+      "id": "neutrinocorp"
+    }
+  ],
+  "waves": [
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 35,
+          "quality": 0.4,
+          "smods": 0,
+          "officerLevelBonus": 0,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 40,
+          "quality": 0.44,
+          "smods": 0,
+          "officerLevelBonus": 0,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 46,
+          "quality": 0.48,
+          "smods": 0,
+          "officerLevelBonus": 0,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 53,
+          "quality": 0.52,
+          "smods": 0,
+          "officerLevelBonus": 0,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 61,
+          "quality": 0.56,
+          "smods": 0,
+          "officerLevelBonus": 0,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 70,
+          "quality": 0.6,
+          "smods": 0,
+          "officerLevelBonus": 0,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 81,
+          "quality": 0.64,
+          "smods": 0,
+          "officerLevelBonus": 1,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 93,
+          "quality": 0.68,
+          "smods": 1,
+          "officerLevelBonus": 1,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 107,
+          "quality": 0.72,
+          "smods": 1,
+          "officerLevelBonus": 1,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 123,
+          "quality": 0.76,
+          "smods": 1,
+          "officerLevelBonus": 1,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 142,
+          "quality": 0.8,
+          "smods": 1,
+          "officerLevelBonus": 1,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 163,
+          "quality": 0.84,
+          "smods": 1,
+          "officerLevelBonus": 1,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 187,
+          "quality": 0.88,
+          "smods": 1,
+          "officerLevelBonus": 2,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 215,
+          "quality": 0.92,
+          "smods": 2,
+          "officerLevelBonus": 2,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 248,
+          "quality": 0.96,
+          "smods": 2,
+          "officerLevelBonus": 2,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 285,
+          "quality": 1.0,
+          "smods": 2,
+          "officerLevelBonus": 2,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 328,
+          "quality": 1.04,
+          "smods": 2,
+          "officerLevelBonus": 2,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 377,
+          "quality": 1.08,
+          "smods": 2,
+          "officerLevelBonus": 2,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 433,
+          "quality": 1.12,
+          "smods": 3,
+          "officerLevelBonus": 3,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "name": "Omega",
+      "ships": [
+        {
+          "variant": "tesseract_Attack",
+          "captain": "core:omega_core",
+          "flagship": true
+        },
+        {
+          "variant": "tesseract_Strike",
+          "captain": "core:omega_core"
+        },
+        {
+          "variant": "facet_Attack",
+          "count": 2,
+          "captain": "core:omega_core"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 573,
+          "quality": 1.2,
+          "smods": 3,
+          "officerLevelBonus": 3,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 659,
+          "quality": 1.24,
+          "smods": 3,
+          "officerLevelBonus": 3,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "generated": [
+        {
+          "faction": "random",
+          "points": 758,
+          "quality": 1.25,
+          "smods": 3,
+          "officerLevelBonus": 3,
+          "type": "patrolLarge"
+        }
+      ]
+    },
+    {
+      "name": "Omega",
+      "ships": [
+        {
+          "variant": "tesseract_Attack",
+          "captain": "core:omega_core"
+        },
+        {
+          "variant": "tesseract_Attack2",
+          "captain": "core:omega_core"
+        },
+        {
+          "variant": "tesseract_Strike",
+          "captain": "core:omega_core"
+        },
+        {
+          "variant": "tesseract_Disruptor",
+          "captain": "core:omega_core"
+        }
+      ]
+    },
+    {
+      "name": "The Penrose",
+      "requiresMod": "jaydeepiracy",
+      "ships": [
+        {
+          "variant": "jdp_penrose_Omega",
+          "captain": "core:omega_core",
+          "flagship": true
+        },
+        {
+          "variant": "jdp_laplacian_Demon",
+          "count": 2,
+          "captain": "core:omega_core"
+        }
+      ],
+      "fallback": {
+        "name": "Omega",
+        "ships": [
+          {
+            "variant": "tesseract_Shieldbreaker",
+            "captain": "core:omega_core"
+          },
+          {
+            "variant": "tesseract_Defense",
+            "captain": "core:omega_core"
+          },
+          {
+            "variant": "tesseract_Attack",
+            "captain": "core:omega_core"
+          },
+          {
+            "variant": "tesseract_Strike",
+            "captain": "core:omega_core"
+          },
+          {
+            "variant": "tesseract_Disruptor",
+            "captain": "core:omega_core"
+          },
+          {
+            "variant": "facet_Armorbreaker",
+            "count": 2,
+            "captain": "core:omega_core"
+          },
+          {
+            "variant": "facet_Missile",
+            "count": 2,
+            "captain": "core:omega_core"
+          }
+        ]
+      }
+    }
+  ],
+  "milestones": [
+    {
+      "wave": 5,
+      "items": [
+        {
+          "type": "pool",
+          "id": "blueprints_low"
+        }
+      ],
+      "prizes": [
+        "night_fury"
+      ]
+    },
+    {
+      "wave": 10,
+      "items": [
+        {
+          "type": "pool",
+          "id": "blueprints_mid"
+        },
+        {
+          "type": "pool",
+          "id": "ai_cores"
+        }
+      ],
+      "prizes": [
+        "samurai"
+      ]
+    },
+    {
+      "wave": 15,
+      "items": [
+        {
+          "type": "pool",
+          "id": "blueprints_high"
+        },
+        {
+          "type": "pool",
+          "id": "colony_items"
+        }
+      ],
+      "prizes": [
+        "sw_railgun"
+      ]
+    },
+    {
+      "wave": 20,
+      "items": [
+        {
+          "type": "pool",
+          "id": "blueprints_capital"
+        },
+        {
+          "type": "commodity",
+          "id": "omega_core",
+          "chance": 0.5,
+          "requiresMod": "omega_core_everywhere|astral_ascension_renewed"
+        },
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        },
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        }
+      ],
+      "prizes": [
+        "sw_blackhole"
+      ]
+    },
+    {
+      "wave": 24,
+      "items": [
+        {
+          "type": "commodity",
+          "id": "omega_core",
+          "requiresMod": "omega_core_everywhere|astral_ascension_renewed"
+        },
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        },
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        },
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        }
+      ]
+    },
+    {
+      "wave": 25,
+      "items": [
+        {
+          "type": "pool",
+          "id": "blueprints_capital"
+        },
+        {
+          "type": "pool",
+          "id": "colony_items"
+        },
+        {
+          "type": "commodity",
+          "id": "omega_core",
+          "count": 2,
+          "requiresMod": "omega_core_everywhere|astral_ascension_renewed"
+        },
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        },
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        },
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        },
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        }
+      ],
+      "prizes": [
+        "cosmic_paragon",
+        "sw_flash"
+      ]
+    }
+  ],
+  "creditsPerWaveSquared": 1000,
+  "finalCredits": 1000000,
+  "drops": []
+}

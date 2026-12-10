@@ -1,0 +1,225 @@
+{
+  "bounties": [
+    {
+      "id": "raccoon", "name": "Raccoon's Lashers", "captain": "Raccoon", "faction": "pirates", "difficulty": "Easy",
+      "description": "Two dozen Lashers that rush in all at once.",
+      "greeting": "More Lashers than you have guns. Let's see.",
+      "credits": 85000,
+      "waves": [ { "ships": [
+        { "variant": "lasher_CS", "count": 12, "personality": "aggressive", "captain": "officer:3", "flagship": true },
+        { "variant": "lasher_luddic_path_Raider", "count": 12, "personality": "reckless" } ] } ],
+      "items": [ { "type": "pool", "id": "blueprints_low" } ]
+    },
+    {
+      "id": "pack_leader", "name": "The Pack Leader", "captain": "Grak Bonecrusher", "faction": "pirates", "difficulty": "Easy",
+      "description": "A Falcon leading a pack of Wolves, Lashers and Kites.",
+      "greeting": "The pack eats first. You eat never.",
+      "credits": 95000,
+      "waves": [ { "ships": [
+        { "variant": "falcon_Attack", "captain": "officer:5", "personality": "aggressive", "flagship": true },
+        { "variant": "wolf_Assault", "count": 6, "personality": "reckless" },
+        { "variant": "lasher_Assault", "count": 8, "personality": "aggressive" },
+        { "variant": "kite_Standard", "count": 5, "personality": "reckless" } ] } ]
+    },
+    {
+      "id": "bim_boom", "name": "Bim Boom's Kite Swarm", "captain": "Bim Boom", "faction": "independent", "difficulty": "Medium",
+      "description": "An Astral and twenty-nine reckless Kites.",
+      "greeting": "Boom.",
+      "credits": 100000,
+      "waves": [ { "ships": [
+        { "variant": "astral_Strike", "captain": "officer:6", "flagship": true },
+        { "variant": "kite_Standard", "count": 29, "personality": "reckless" } ] } ],
+      "items": [ { "type": "pool", "id": "blueprints_mid" } ]
+    },
+    {
+      "id": "brother_kael", "name": "Iron Faith", "captain": "Brother Kael", "faction": "luddic_path", "difficulty": "Easy",
+      "description": "Path zealots in Lashers and Kites. None of them will run.",
+      "greeting": "Ludd sees you.",
+      "credits": 75000,
+      "waves": [ { "ships": [
+        { "variant": "lasher_luddic_path_Raider", "count": 9, "personality": "reckless", "captain": "officer:4", "flagship": true },
+        { "variant": "kite_luddic_path_Strike", "count": 6, "personality": "reckless" } ] } ]
+    },
+    {
+      "id": "minister_aldric", "name": "Ludd's Minister", "captain": "Minister Aldric", "faction": "luddic_church", "difficulty": "Easy",
+      "description": "A Mora carrier with Enforcers and Lashers.",
+      "greeting": "We fight for the purse, like everyone here. Ludd forgives that.",
+      "credits": 90000,
+      "waves": [ { "ships": [
+        { "variant": "mora_Assault", "captain": "officer:5", "personality": "cautious", "flagship": true },
+        { "variant": "enforcer_Assault", "count": 2 },
+        { "variant": "lasher_Assault", "count": 4, "personality": "aggressive" } ] } ]
+    },
+    {
+      "id": "commander_voss", "name": "Diktat Enforcer", "captain": "Commander Voss", "faction": "sindrian_diktat", "difficulty": "Medium",
+      "description": "An Eradicator with Enforcers and Hammerheads.",
+      "greeting": "The Supreme Executor sends his regards.",
+      "credits": 120000,
+      "waves": [ { "ships": [
+        { "variant": "eradicator_Assault", "captain": "officer:6", "flagship": true },
+        { "variant": "enforcer_Assault", "count": 3 },
+        { "variant": "hammerhead_Balanced", "count": 2 } ] } ]
+    },
+    {
+      "id": "mira_solenne", "name": "Persean Champion", "captain": "Mira Solenne", "faction": "persean", "difficulty": "Medium",
+      "description": "An Eagle with Hammerheads and Wolves.",
+      "greeting": "The League's honor, on display for a crowd. Lovely.",
+      "credits": 110000,
+      "waves": [ { "ships": [
+        { "variant": "eagle_Assault", "captain": "officer:6", "personality": "aggressive", "flagship": true },
+        { "variant": "hammerhead_Balanced", "count": 3, "personality": "aggressive" },
+        { "variant": "wolf_Assault", "count": 4, "personality": "reckless" } ] } ]
+    },
+    {
+      "id": "iron_wall", "name": "Iron Wall", "captain": "Varro Ironwall", "faction": "hegemony", "difficulty": "Hard",
+      "description": "A retired Hegemony commander in an Onslaught with Enforcers and Hammerheads.",
+      "greeting": "I held a line at Chicomoztoc. I can hold this one.",
+      "credits": 180000,
+      "waves": [ { "ships": [
+        { "variant": "onslaught_Standard", "captain": "officer:7", "personality": "steady", "flagship": true },
+        { "variant": "enforcer_Assault", "count": 4 },
+        { "variant": "hammerhead_Balanced", "count": 3 } ] } ],
+      "items": [ { "type": "pool", "id": "blueprints_high" } ]
+    },
+    {
+      "id": "phase_ghost", "name": "Phase Ghost", "captain": "Syla Vex", "faction": "tritachyon", "difficulty": "Hard",
+      "description": "A Shade, two Harbingers and two Night Furies.",
+      "greeting": "You'll see me once.",
+      "credits": 150000,
+      "waves": [ { "ships": [
+        { "variant": "shade_Assault", "captain": "officer:7", "personality": "reckless", "flagship": true },
+        { "variant": "harbinger_Strike", "count": 2, "personality": "reckless" },
+        { "variant": "gsr_night_fury_Assault", "count": 2, "personality": "reckless" } ] } ]
+    },
+    {
+      "id": "twin_blades", "name": "Twin Blades", "captain": "The Brothers Sato", "faction": "independent", "difficulty": "Hard",
+      "description": "Two Samurai destroyers and a Night Fury.",
+      "greeting": "It's time.",
+      "credits": 250000,
+      "waves": [ { "ships": [
+        { "variant": "gsr_samurai_Standard", "count": 2, "captain": "officer:7", "personality": "aggressive", "flagship": true },
+        { "variant": "gsr_night_fury_Assault", "captain": "officer:5", "personality": "reckless" } ] } ],
+      "items": [ { "type": "pool", "id": "ai_cores" } ]
+    },
+    {
+      "id": "the_horde", "name": "The Horde", "captain": "Kurgan the Many", "faction": "pirates", "difficulty": "Hard",
+      "description": "Three waves of pirates. The arena regulars bet on how many you sink.",
+      "greeting": "Count them. I can't.",
+      "credits": 300000,
+      "waves": [
+        { "name": "First wave", "generated": [ { "faction": "pirates", "points": 120, "quality": 0.5 } ] },
+        { "name": "Second wave", "generated": [ { "faction": "pirates", "points": 150, "quality": 0.6 } ] },
+        { "name": "Kurgan himself", "ships": [ { "variant": "atlas2_Standard", "captain": "officer:7", "flagship": true } ],
+          "generated": [ { "faction": "pirates", "points": 150, "quality": 0.7 } ] }
+      ],
+      "items": [ { "type": "pool", "id": "blueprints_mid" }, { "type": "pool", "id": "blueprints_high" } ]
+    },
+    {
+      "id": "remnant_challenge", "kind": "pitched", "name": "Remnant Challenge", "faction": "remnant", "difficulty": "Hard",
+      "requiresMods": ["rulebook_renewed"],
+      "description": "Beat a Remnant ordo with three negative combat rules switched on.",
+      "credits": 600000,
+      "rules": { "mode": "replace", "set": { "rbr_worn_barrels": 2, "rbr_thin_plating": 2, "rbr_short_fuses": 2 } },
+      "waves": [
+        { "ships": [ { "variant": "radiant_Standard", "captain": "core:alpha_core", "flagship": true } ],
+          "generated": [ { "faction": "remnant", "points": 150, "quality": 1.0, "core": "alpha_core" } ] },
+        { "name": "Reinforcements", "generated": [ { "faction": "remnant", "points": 90, "quality": 1.0, "core": "beta_core" } ] }
+      ],
+      "items": [ { "type": "pool", "id": "ai_cores" } ],
+      "prizes": ["sw_novax", "item_synchrotron"]
+    },
+    {
+      "id": "glass_cannons", "kind": "pitched", "name": "Glass Cannons", "faction": "hegemony", "difficulty": "Medium",
+      "requiresMods": ["rulebook_renewed"],
+      "description": "Your guns hit like never before. So do theirs, and your hulls break easily.",
+      "credits": 250000,
+      "rules": { "mode": "replace", "set": { "rbr_sharp_gunnery": 4, "rbr_brittle_frames": 3, "rbr_weak_emitters": 3, "rbr_deadly_foes": 2 } },
+      "waves": [ { "ships": [ { "variant": "onslaught_Standard", "captain": "officer:7", "flagship": true } ],
+                   "generated": [ { "faction": "hegemony", "points": 180, "quality": 0.8 } ] } ],
+      "prizes": ["sw_tartarus", "item_orbital_fusion_lamp"]
+    },
+    {
+      "id": "iron_rain", "kind": "pitched", "name": "Iron Rain", "faction": "pirates", "difficulty": "Medium",
+      "requiresMods": ["rulebook_renewed"],
+      "description": "A fast, long-ranged pirate fleet against your thickest armor.",
+      "credits": 220000,
+      "rules": { "mode": "replace", "set": { "rbr_hasty_foes": 3, "rbr_long_guns": 2, "rbr_reinforced_plating": 3 } },
+      "waves": [ { "generated": [ { "faction": "pirates", "points": 260, "quality": 0.7, "smods": 1 } ] } ],
+      "prizes": ["sw_terror", "item_fullerene_spool"]
+    },
+    {
+      "id": "unkillable", "kind": "pitched", "name": "Unkillable", "faction": "tritachyon", "difficulty": "Hard",
+      "requiresMods": ["rulebook_renewed"],
+      "description": "Tri-Tachyon phase ships that come back from a fatal hit once, and phase longer than they should.",
+      "credits": 450000,
+      "rules": { "mode": "replace", "set": { "rbr_deathless": 2, "rbr_phase_shadows": 3, "rbr_phase_hunter": 3 } },
+      "waves": [ { "ships": [ { "variant": "doom_Strike", "captain": "officer:7", "personality": "aggressive", "flagship": true } ],
+                   "generated": [ { "faction": "tritachyon", "points": 200, "quality": 1.0 } ] } ],
+      "prizes": ["sw_photonlense", "item_plasma_dynamo"]
+    },
+    {
+      "id": "omega_trial", "kind": "pitched", "name": "Omega Trial", "faction": "omega", "difficulty": "Extreme",
+      "requiresMods": ["rulebook_renewed"],
+      "description": "An Omega group, with your ships faster and longer-ranged but short on peak time.",
+      "credits": 900000,
+      "rules": { "mode": "replace", "set": { "rbr_long_reach": 3, "rbr_tuned_engines": 3, "rbr_short_fuses": 3 } },
+      "waves": [ { "ships": [
+        { "variant": "tesseract_Attack", "captain": "core:omega_core", "flagship": true },
+        { "variant": "facet_Attack", "count": 2, "captain": "core:omega_core" },
+        { "variant": "facet_Missile", "count": 2, "captain": "core:omega_core" },
+        { "variant": "shard_left_Attack", "count": 2 },
+        { "variant": "shard_right_Attack", "count": 2 } ] } ],
+      "drops": [ { "group": "omega_weapons_small", "chances": 3 }, { "group": "omega_weapons_medium", "chances": 2 } ],
+      "prizes": ["sw_annihilator", "item_pristine_nanoforge"]
+    },
+    {
+      "id": "hyperion_capitals", "kind": "pilot", "name": "Hyperion versus Capitals", "faction": "hegemony", "difficulty": "Hard",
+      "requiresMods": ["rulebook_renewed"],
+      "description": "You fly one Hyperion with three golden rules. They bring three capital ships.",
+      "credits": 500000,
+      "rules": { "mode": "replace", "set": { "rbr_flagship": 2, "rbr_gravity_disruptor": 4, "rbr_sharp_gunnery": 4 } },
+      "pilot": [ { "variant": "hyperion_Strike", "captain": "player", "flagship": true } ],
+      "waves": [ { "ships": [
+        { "variant": "onslaught_Standard", "captain": "officer:6", "flagship": true },
+        { "variant": "legion_Strike", "captain": "officer:6" },
+        { "variant": "conquest_Elite", "captain": "officer:6" } ] } ],
+      "prizes": ["sw_lightspear", "item_cryoarithmetic_engine"]
+    },
+    {
+      "id": "one_ship_army", "kind": "pilot", "name": "One-Ship Army", "faction": "pirates", "difficulty": "Medium",
+      "requiresMods": ["rulebook_renewed"],
+      "description": "You fly a Paragon with endless peak time. The pirates bring everything they have.",
+      "credits": 300000,
+      "rules": { "mode": "replace", "set": { "rbr_long_watches": 3, "rbr_hungry_guns": 2 } },
+      "pilot": [ { "variant": "paragon_Elite", "captain": "player", "flagship": true } ],
+      "waves": [
+        { "generated": [ { "faction": "pirates", "points": 180, "quality": 0.6 } ] },
+        { "name": "More pirates", "generated": [ { "faction": "pirates", "points": 180, "quality": 0.7 } ] }
+      ],
+      "prizes": ["sw_prismdriver", "item_mantle_bore"]
+    },
+    {
+      "id": "duelist", "kind": "pilot", "name": "The Duelist", "faction": "tritachyon", "difficulty": "Hard",
+      "requiresMods": ["rulebook_renewed"],
+      "description": "You fly a Samurai with its system always ready, against three phase ships. Your plating is thin.",
+      "credits": 350000,
+      "rules": { "mode": "replace", "set": { "rbr_primed_systems": 3, "rbr_thin_plating": 3 } },
+      "pilot": [ { "variant": "gsr_samurai_Standard", "captain": "player", "flagship": true } ],
+      "waves": [ { "ships": [
+        { "variant": "doom_Strike", "captain": "officer:6", "flagship": true },
+        { "variant": "harbinger_Strike", "captain": "officer:5" },
+        { "variant": "afflictor_Strike", "captain": "officer:5" } ] } ],
+      "prizes": ["sw_gauss", "item_drone_replicator"]
+    },
+    {
+      "id": "last_light", "kind": "pilot", "name": "Last Light", "faction": "remnant", "difficulty": "Hard",
+      "requiresMods": ["rulebook_renewed"],
+      "description": "You and one wingman in Tempests against a Remnant group. Your frames are brittle, your engines tuned.",
+      "credits": 400000,
+      "rules": { "mode": "replace", "set": { "rbr_flagship": 2, "rbr_tuned_engines": 3, "rbr_brittle_frames": 2 } },
+      "pilot": [ { "variant": "tempest_Attack", "captain": "player", "flagship": true }, { "variant": "tempest_Attack", "captain": "officer:5" } ],
+      "waves": [ { "generated": [ { "faction": "remnant", "points": 110, "quality": 1.0, "core": "gamma_core" } ] } ],
+      "prizes": ["sw_hyperpulse", "item_catalytic_core"]
+    }
+  ]
+}

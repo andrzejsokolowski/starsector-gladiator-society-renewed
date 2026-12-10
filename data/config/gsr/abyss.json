@@ -1,0 +1,250 @@
+{
+  "fights": [
+    {
+      "id": "abyss_shallows",
+      "name": "Abyssal Shallows",
+      "requiresMods": [
+        "assortment_of_things"
+      ],
+      "faction": "rat_abyssals",
+      "difficulty": "Medium",
+      "description": "A small abyssal fleet. Half its ships run on Chronos and Cosmos cores.",
+      "credits": 250000,
+      "waves": [
+        {
+          "generated": [
+            {
+              "faction": "rat_abyssals",
+              "points": 60,
+              "quality": 1.0,
+              "core": "rat_chronos_core",
+              "coreShare": 0.3
+            },
+            {
+              "faction": "rat_abyssals",
+              "points": 40,
+              "quality": 1.0,
+              "core": "rat_cosmos_core",
+              "coreShare": 0.3
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "type": "commodity",
+          "id": "rat_abyssal_matter",
+          "count": 40
+        },
+        {
+          "type": "commodity",
+          "id": "rat_chronos_core",
+          "chance": 0.4
+        },
+        {
+          "type": "commodity",
+          "id": "rat_cosmos_core",
+          "chance": 0.4
+        }
+      ]
+    },
+    {
+      "id": "abyss_depths",
+      "name": "Abyssal Depths",
+      "requiresMods": [
+        "assortment_of_things"
+      ],
+      "faction": "rat_abyssals",
+      "difficulty": "Hard",
+      "description": "Two waves of abyssal ships, most of them cored.",
+      "credits": 500000,
+      "waves": [
+        {
+          "generated": [
+            {
+              "faction": "rat_abyssals",
+              "points": 100,
+              "quality": 1.0,
+              "core": "rat_chronos_core",
+              "coreShare": 0.6
+            },
+            {
+              "faction": "rat_abyssals",
+              "points": 60,
+              "quality": 1.0,
+              "core": "rat_cosmos_core",
+              "coreShare": 0.6
+            }
+          ]
+        },
+        {
+          "name": "From below",
+          "ships": [
+            {
+              "variant": "rat_morkoth_Anchor",
+              "captain": "core:rat_chronos_core"
+            }
+          ],
+          "generated": [
+            {
+              "faction": "rat_abyssals",
+              "points": 100,
+              "quality": 1.0,
+              "core": "rat_cosmos_core",
+              "coreShare": 0.6
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "type": "commodity",
+          "id": "rat_abyssal_matter",
+          "count": 80
+        },
+        {
+          "type": "commodity",
+          "id": "rat_chronos_core"
+        },
+        {
+          "type": "commodity",
+          "id": "rat_cosmos_core"
+        }
+      ]
+    },
+    {
+      "id": "abyss_seraphs",
+      "name": "Seraph Choir",
+      "requiresMods": [
+        "assortment_of_things"
+      ],
+      "faction": "rat_abyssals_solitude",
+      "difficulty": "Extreme",
+      "description": "Seraph-cored Gabriels and their choir.",
+      "credits": 800000,
+      "waves": [
+        {
+          "ships": [
+            {
+              "variant": "rat_gabriel_Attack",
+              "captain": "core:rat_seraph_core",
+              "flagship": true
+            },
+            {
+              "variant": "rat_gabriel_Burst",
+              "captain": "core:rat_seraph_core"
+            },
+            {
+              "variant": "rat_sariel_Attack",
+              "count": 2,
+              "captain": "core:rat_cosmos_core"
+            },
+            {
+              "variant": "rat_sariel_Strike",
+              "count": 2,
+              "captain": "core:rat_cosmos_core"
+            },
+            {
+              "variant": "rat_raguel_Attack",
+              "count": 4,
+              "captain": "core:rat_chronos_core"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "type": "commodity",
+          "id": "rat_abyssal_matter",
+          "count": 120
+        },
+        {
+          "type": "commodity",
+          "id": "rat_seraph_core",
+          "chance": 0.5
+        },
+        {
+          "type": "commodity",
+          "id": "rat_cosmos_core",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "abyss_deep",
+      "name": "The Deep",
+      "requiresMods": [
+        "assortment_of_things"
+      ],
+      "faction": "rat_abyssals",
+      "difficulty": "Extreme",
+      "description": "Three waves from the deepest abyss. Nearly every ship is cored.",
+      "credits": 1000000,
+      "waves": [
+        {
+          "generated": [
+            {
+              "faction": "rat_abyssals",
+              "points": 140,
+              "quality": 1.2,
+              "core": "rat_chronos_core",
+              "coreShare": 0.8
+            }
+          ]
+        },
+        {
+          "name": "Deeper",
+          "generated": [
+            {
+              "faction": "rat_abyssals",
+              "points": 160,
+              "quality": 1.2,
+              "core": "rat_cosmos_core",
+              "coreShare": 0.8
+            }
+          ]
+        },
+        {
+          "name": "The bottom",
+          "ships": [
+            {
+              "variant": "rat_gabriel_Attack",
+              "captain": "core:rat_seraph_core",
+              "flagship": true
+            }
+          ],
+          "generated": [
+            {
+              "faction": "rat_abyssals",
+              "points": 160,
+              "quality": 1.25,
+              "core": "rat_chronos_core",
+              "coreShare": 0.8
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "type": "commodity",
+          "id": "rat_abyssal_matter",
+          "count": 200
+        },
+        {
+          "type": "commodity",
+          "id": "rat_seraph_core"
+        },
+        {
+          "type": "commodity",
+          "id": "rat_chronos_core",
+          "count": 2
+        },
+        {
+          "type": "commodity",
+          "id": "rat_cosmos_core",
+          "count": 2
+        }
+      ]
+    }
+  ]
+}

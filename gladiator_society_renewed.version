@@ -1,0 +1,12 @@
+{
+	"masterVersionFile":"https://raw.githubusercontent.com/andrzejsokolowski/starsector-gladiator-society-renewed/main/gladiator_society_renewed.version",
+	"changelogURL":"https://raw.githubusercontent.com/andrzejsokolowski/starsector-gladiator-society-renewed/main/changelog.txt",
+	"modName":"Gladiator Society - Renewed",
+	"modVersion": {
+		"major":1,
+		"minor":0,
+		"patch":0
+	},
+	"starsectorVersion":"0.98.5a-RC10",
+	"directDownloadURL":"https://github.com/andrzejsokolowski/starsector-gladiator-society-renewed/releases/latest/download/GladiatorSocietyRenewed.zip"
+}

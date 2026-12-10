@@ -1,0 +1,77 @@
+{
+  "battles": [
+    {
+      "id": "hold_the_line", "name": "Hold the Line", "faction": "pirates", "difficulty": "Medium",
+      "description": "A pirate armada in two waves. Two Hegemony Dominators and two Enforcers fight beside you.",
+      "credits": 200000,
+      "allies": [ { "variant": "dominator_Assault", "count": 2, "captain": "officer:5" }, { "variant": "enforcer_Assault", "count": 2, "captain": "officer:4" } ],
+      "waves": [
+        { "name": "Raiders", "generated": [ { "faction": "pirates", "points": 180, "quality": 0.6 } ] },
+        { "name": "The armada", "generated": [ { "faction": "pirates", "points": 220, "quality": 0.7 } ] }
+      ],
+      "items": [ { "type": "pool", "id": "blueprints_mid" } ]
+    },
+    {
+      "id": "hostile_takeover", "name": "Hostile Takeover", "faction": "tritachyon", "difficulty": "Hard",
+      "description": "A Tri-Tachyon task force with built-in upgrades. No help this time.",
+      "credits": 300000,
+      "waves": [ { "generated": [ { "faction": "tritachyon", "points": 280, "quality": 1.0, "smods": 1 } ] } ],
+      "items": [ { "type": "pool", "id": "blueprints_high" } ]
+    },
+    {
+      "id": "crusade", "name": "The Path's Crusade", "faction": "luddic_path", "difficulty": "Hard",
+      "description": "Two waves of Pather zealots. Luddic Church ships fight beside you.",
+      "credits": 280000,
+      "allies": [ { "variant": "venture_Balanced", "count": 2, "captain": "officer:4" }, { "variant": "mora_Assault", "captain": "officer:5" } ],
+      "waves": [
+        { "name": "Zealots", "generated": [ { "faction": "luddic_path", "points": 160, "quality": 0.5 } ] },
+        { "name": "The faithful", "generated": [ { "faction": "luddic_path", "points": 200, "quality": 0.6 } ] }
+      ],
+      "items": [ { "type": "pool", "id": "blueprints_mid" } ]
+    },
+    {
+      "id": "war_games", "name": "League War Games", "faction": "persean", "difficulty": "Hard",
+      "description": "The Persean League's best, in two waves.",
+      "credits": 320000,
+      "waves": [
+        { "generated": [ { "faction": "persean", "points": 160, "quality": 0.8 } ] },
+        { "name": "The reserve", "generated": [ { "faction": "persean", "points": 180, "quality": 0.9 } ] }
+      ],
+      "items": [ { "type": "pool", "id": "blueprints_high" } ]
+    },
+    {
+      "id": "diktat_parade", "name": "Diktat Parade", "faction": "sindrian_diktat", "difficulty": "Hard",
+      "description": "A Diktat fleet, then the Lion's Guard. Two independent Eagles join you.",
+      "credits": 380000,
+      "allies": [ { "variant": "eagle_Assault", "count": 2, "captain": "officer:5" } ],
+      "waves": [
+        { "name": "Diktat line", "generated": [ { "faction": "sindrian_diktat", "points": 220, "quality": 0.8 } ] },
+        { "name": "Lion's Guard", "generated": [ { "faction": "lions_guard", "points": 140, "quality": 1.0 } ] }
+      ],
+      "items": [ { "type": "pool", "id": "blueprints_high" } ]
+    },
+    {
+      "id": "remnant_incursion", "name": "Remnant Incursion", "faction": "remnant", "difficulty": "Extreme",
+      "description": "Two Remnant battle groups. A XIV Onslaught and two XIV Dominators fight beside you.",
+      "credits": 500000,
+      "allies": [ { "variant": "onslaught_xiv_Elite", "captain": "officer:6" }, { "variant": "dominator_XIV_Elite", "count": 2, "captain": "officer:5" } ],
+      "waves": [
+        { "generated": [ { "faction": "remnant", "points": 180, "quality": 1.0, "core": "alpha_core" } ] },
+        { "name": "Second ordo", "generated": [ { "faction": "remnant", "points": 160, "quality": 1.0, "core": "beta_core" } ] }
+      ],
+      "items": [ { "type": "pool", "id": "ai_cores" }, { "type": "pool", "id": "blueprints_capital" } ]
+    },
+    {
+      "id": "grand_melee", "name": "Grand Melee", "faction": "pirates", "difficulty": "Extreme",
+      "description": "Four factions, one after another. No help.",
+      "credits": 600000,
+      "waves": [
+        { "name": "Hegemony", "generated": [ { "faction": "hegemony", "points": 160, "quality": 0.8 } ] },
+        { "name": "Tri-Tachyon", "generated": [ { "faction": "tritachyon", "points": 160, "quality": 1.0 } ] },
+        { "name": "Pirates", "generated": [ { "faction": "pirates", "points": 180, "quality": 0.6 } ] },
+        { "name": "Luddic Path", "generated": [ { "faction": "luddic_path", "points": 180, "quality": 0.6 } ] }
+      ],
+      "items": [ { "type": "pool", "id": "blueprints_capital" }, { "type": "pool", "id": "colony_items" } ]
+    }
+  ]
+}

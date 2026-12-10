@@ -1,0 +1,484 @@
+{
+  "heatLadder": [
+    "rbr_hardened_foes",
+    "rbr_deadly_foes",
+    "rbr_plated_foes",
+    "rbr_overclocked_foes",
+    "rbr_long_guns",
+    "rbr_hasty_foes",
+    "rbr_seasoned_officers",
+    "rbr_tireless_foes",
+    "rbr_swarming_wings"
+  ],
+  "bosses": [
+    {
+      "id": "ziggurat", "name": "The Ziggurat", "source": "Vanilla", "faction": "neutral", "difficulty": "Hard",
+      "description": "The Tri-Tachyon black site prototype and its mote-throwing captain.",
+      "credits": 500000,
+      "waves": [ { "ships": [ { "variant": "ziggurat_Experimental", "captain": "ziggurat", "flagship": true } ] } ],
+      "drops": [ { "group": "rare_tech", "chances": 2 } ],
+      "unlock": { "hulls": ["ziggurat"], "flags": ["$defeatedZiggurat"] }
+    },
+    {
+      "id": "omega_hypershunt", "name": "Hypershunt Defenders", "source": "Vanilla", "faction": "omega", "difficulty": "Extreme",
+      "description": "The Omega fleet that guards a coronal hypershunt, in two waves.",
+      "credits": 900000,
+      "waves": [
+        { "name": "First contact", "ships": [
+          { "variant": "tesseract_Attack", "captain": "core:omega_core", "flagship": true },
+          { "variant": "facet_Attack", "count": 2, "captain": "core:omega_core" },
+          { "variant": "shard_left_Attack", "count": 2 },
+          { "variant": "shard_right_Attack", "count": 2 } ] },
+        { "name": "The rest of it", "ships": [
+          { "variant": "tesseract_Disruptor", "captain": "core:omega_core" },
+          { "variant": "facet_Shieldbreaker", "count": 2, "captain": "core:omega_core" },
+          { "variant": "shard_right_Shock", "count": 2 } ] }
+      ],
+      "drops": [ { "group": "omega_weapons_small", "chances": 4 }, { "group": "omega_weapons_medium", "chances": 2 } ],
+      "items": [ { "type": "commodity", "id": "omega_core", "chance": 0.5, "requiresMod": "omega_core_everywhere|astral_ascension_renewed" } ],
+      "unlock": { "hulls": ["tesseract", "facet"], "flags": ["$defeatedHypershuntCount"] }
+    },
+    {
+      "id": "guardian", "name": "The Guardian", "source": "Vanilla", "faction": "derelict", "difficulty": "Hard",
+      "description": "The drone battleship that guards a Domain cryosleeper.",
+      "credits": 300000,
+      "waves": [ { "ships": [ { "variant": "guardian_Standard", "captain": "core:alpha_core", "flagship": true } ] } ],
+      "drops": [ { "group": "rare_tech", "chances": 2 }, { "group": "blueprints", "chances": 1 } ],
+      "unlock": { "hulls": ["guardian"] }
+    },
+    {
+      "id": "remnant_ordo", "name": "Remnant Ordo", "source": "Vanilla", "faction": "remnant", "difficulty": "Hard",
+      "description": "A Remnant battle group from a nexus system, every ship run by an alpha core, with reinforcements.",
+      "credits": 400000,
+      "waves": [
+        { "ships": [ { "variant": "radiant_Standard", "captain": "core:alpha_core", "flagship": true } ],
+          "generated": [ { "faction": "remnant", "points": 160, "quality": 1.0, "core": "alpha_core" } ] },
+        { "name": "Reinforcements", "generated": [ { "faction": "remnant", "points": 100, "quality": 1.0, "core": "beta_core" } ] }
+      ],
+      "drops": [ { "group": "rem_weapons2", "chances": 3 }, { "group": "ai_cores3", "chances": 2 } ],
+      "unlock": { "hulls": ["remnant_station2", "remnant_station1"] }
+    },
+    {
+      "id": "remnant_hunters", "name": "Remnant Hunter-Killers", "source": "Vanilla", "faction": "remnant", "difficulty": "Extreme",
+      "description": "The huge Remnant bounty fleet with an Omega-cored Tesseract at its head.",
+      "credits": 1200000,
+      "waves": [ { "ships": [ { "variant": "tesseract_Strike", "captain": "core:omega_core", "flagship": true } ],
+                   "generated": [ { "faction": "remnant", "points": 300, "quality": 1.25, "core": "alpha_core", "smods": 3 } ] } ],
+      "drops": [ { "group": "omega_weapons_medium", "chances": 2 }, { "group": "rem_weapons2", "chances": 3 }, { "group": "ai_cores3", "chances": 3 } ],
+      "items": [ { "type": "commodity", "id": "omega_core", "chance": 0.5, "requiresMod": "omega_core_everywhere|astral_ascension_renewed" } ],
+      "unlock": { "hulls": ["tesseract"] }
+    },
+    {
+      "id": "threat_host", "name": "Threat Host", "source": "Vanilla", "faction": "threat", "difficulty": "Extreme",
+      "description": "Two Threat fabricators with their escorts. The fabricators keep building swarms while they live.",
+      "credits": 700000,
+      "waves": [ { "ships": [
+        { "variant": "fabricator_unit_Type450", "count": 2, "flagship": true },
+        { "variant": "hive_unit_Type350" },
+        { "variant": "overseer_unit_Type250" },
+        { "variant": "standoff_unit_Type300", "count": 2 },
+        { "variant": "assault_unit_Type200", "count": 3 },
+        { "variant": "skirmish_unit_Type100", "count": 4 } ] } ],
+      "drops": [ { "group": "rare_tech", "chances": 2 } ],
+      "unlock": { "hulls": ["fabricator_unit", "hive_unit", "overseer_unit"] }
+    },
+    {
+      "id": "dweller", "name": "Dweller Manifestation", "source": "Vanilla", "faction": "dweller", "difficulty": "Extreme",
+      "description": "A full Dweller manifestation: two maws, maelstroms, eyes and a mass of tendrils.",
+      "credits": 800000,
+      "waves": [ { "ships": [
+        { "variant": "shrouded_maw_Ravenous", "count": 2, "flagship": true },
+        { "variant": "shrouded_maelstrom_Menacing", "count": 2 },
+        { "variant": "shrouded_eye_Darkened", "count": 3 },
+        { "variant": "shrouded_tendril_Roiling", "count": 12 } ] } ],
+      "drops": [ { "group": "drops_shrouded_maw", "chances": 1 }, { "group": "drops_shrouded_maelstrom", "chances": 1 }, { "group": "drops_shrouded_eye", "chances": 2 } ],
+      "unlock": { "hulls": ["shrouded_maw", "shrouded_maelstrom", "shrouded_eye", "shrouded_tendril"],
+                  "flags": ["$defeatedDweller_shrouded_maw", "$defeatedDweller_shrouded_maelstrom", "$defeatedDweller_shrouded_eye", "$defeatedDweller_shrouded_tendril"] }
+    },
+    {
+      "id": "rat_genesis", "name": "The Primordial (Genesis)", "source": "Random Assortment of Things", "requiresMods": ["assortment_of_things"],
+      "faction": "rat_abyssals_primordials", "difficulty": "Extreme",
+      "description": "The singularity at the bottom of the abyss, with its serpents.",
+      "credits": 1500000,
+      "waves": [ { "ships": [ { "variant": "rat_genesis_Standard", "captain": "core:rat_primordial_core", "flagship": true } ] } ],
+      "unlock": { "hulls": ["rat_genesis"], "skills": ["rat_abyssal_requiem"] }
+    },
+    {
+      "id": "rat_solitude", "name": "Sea of Solitude Protectors", "source": "Random Assortment of Things", "requiresMods": ["assortment_of_things"],
+      "faction": "rat_abyssals_solitude", "difficulty": "Hard",
+      "description": "The Seraph-cored guards of the Abyssal Research Complex.",
+      "credits": 500000,
+      "waves": [ { "ships": [
+        { "variant": "rat_gabriel_Attack", "captain": "core:rat_seraph_core", "flagship": true },
+        { "variant": "rat_sariel_Attack", "count": 2, "captain": "core:rat_cosmos_core" },
+        { "variant": "rat_sariel_Strike", "captain": "core:rat_cosmos_core" },
+        { "variant": "rat_raguel_Attack", "count": 3, "captain": "core:rat_chronos_core" },
+        { "variant": "rat_raguel_Strike", "count": 2, "captain": "core:rat_chronos_core" } ] } ],
+      "items": [ { "type": "commodity", "id": "rat_abyssal_matter", "count": 60 } ],
+      "unlock": { "hulls": ["rat_gabriel"] }
+    },
+    {
+      "id": "rat_tranquility", "name": "Sea of Tranquility Protectors", "source": "Random Assortment of Things", "requiresMods": ["assortment_of_things"],
+      "faction": "rat_abyssals", "difficulty": "Medium",
+      "description": "The abyssal guards of the Abyssal Shipyard.",
+      "credits": 300000,
+      "waves": [ { "ships": [
+        { "variant": "rat_morkoth_Anchor", "captain": "core:rat_chronos_core", "flagship": true },
+        { "variant": "rat_aboleth_Attack", "captain": "core:rat_cosmos_core" },
+        { "variant": "rat_chuul_Attack", "count": 2, "captain": "core:rat_chronos_core" },
+        { "variant": "rat_makara_Attack", "count": 3 },
+        { "variant": "rat_merrow_Attack", "count": 3 } ] } ],
+      "items": [ { "type": "commodity", "id": "rat_abyssal_matter", "count": 40 } ],
+      "unlock": { "hulls": ["rat_morkoth"] }
+    },
+    {
+      "id": "rat_exotech", "name": "Exotech Defectors", "source": "Random Assortment of Things", "requiresMods": ["assortment_of_things"],
+      "faction": "rat_exotech", "difficulty": "Medium",
+      "description": "The Exotech defectors who fight to the last ship.",
+      "credits": 250000,
+      "waves": [ { "ships": [ { "variant": "rat_arkas_Strike", "captain": "officer:7", "flagship": true } ],
+                   "generated": [ { "faction": "rat_exotech", "points": 80, "quality": 1.0 } ] } ],
+      "unlock": { "hulls": ["rat_arkas"] }
+    },
+    {
+      "id": "kol_nian", "name": "Nian, the Devourer", "source": "Knights of Ludd", "requiresMods": ["knights_of_ludd"],
+      "faction": "zea_dawn", "difficulty": "Extreme",
+      "description": "The boss of the Luna Sea and its Dawn escorts.",
+      "credits": 900000,
+      "waves": [ { "ships": [ { "variant": "zea_boss_nian_Salvation", "captain": "core:alpha_core", "flagship": true } ],
+                   "generated": [ { "faction": "zea_dawn", "points": 120, "quality": 1.0, "core": "alpha_core" } ] } ],
+      "items": [ { "type": "commodity", "id": "zea_dawn_boss_core" } ],
+      "unlock": { "hulls": ["zea_boss_nian"] }
+    },
+    {
+      "id": "kol_yukionna", "name": "Yukionna", "source": "Knights of Ludd", "requiresMods": ["knights_of_ludd"],
+      "faction": "zea_dusk", "difficulty": "Extreme",
+      "description": "The Dusk boss of Nullspace and its escorts.",
+      "credits": 900000,
+      "waves": [ { "ships": [ { "variant": "zea_boss_yukionna_Ultimate", "captain": "core:alpha_core", "flagship": true } ],
+                   "generated": [ { "faction": "zea_dusk", "points": 120, "quality": 1.0, "core": "alpha_core" } ] } ],
+      "items": [ { "type": "commodity", "id": "zea_dusk_boss_core" } ],
+      "unlock": { "hulls": ["zea_boss_yukionna"] }
+    },
+    {
+      "id": "kol_amaterasu", "name": "Amaterasu", "source": "Knights of Ludd", "requiresMods": ["knights_of_ludd"],
+      "faction": "zea_elysians", "difficulty": "Extreme",
+      "description": "The Elysian boss at the hypershunt and its escorts.",
+      "credits": 1000000,
+      "waves": [ { "ships": [ { "variant": "zea_boss_amaterasu_Blinding", "captain": "core:alpha_core", "flagship": true } ],
+                   "generated": [ { "faction": "zea_elysians", "points": 120, "quality": 1.0, "core": "alpha_core" } ] } ],
+      "items": [ { "type": "commodity", "id": "zea_elysia_boss_core" } ],
+      "unlock": { "hulls": ["zea_boss_amaterasu"] }
+    },
+    {
+      "id": "kol_corrupting_heart", "name": "The Corrupting Heart", "source": "Knights of Ludd", "requiresMods": ["knights_of_ludd"],
+      "faction": "zea_elysians", "difficulty": "Extreme",
+      "description": "The heart of the Elysian fleet with a full escort.",
+      "credits": 1100000,
+      "waves": [ { "ships": [ { "variant": "zea_boss_corruptingheart_Unholy", "captain": "core:alpha_core", "flagship": true } ],
+                   "generated": [ { "faction": "zea_elysians", "points": 160, "quality": 1.0, "core": "alpha_core" } ] } ],
+      "items": [ { "type": "commodity", "id": "zea_elysia_boss_core", "chance": 0.5 } ],
+      "unlock": { "hulls": ["zea_boss_corruptingheart"] }
+    },
+    {
+      "id": "kol_ninaya", "name": "Ninaya", "source": "Knights of Ludd", "requiresMods": ["knights_of_ludd"],
+      "faction": "tritachyon", "difficulty": "Hard",
+      "description": "The first Tri-Tachyon black site prototype.",
+      "credits": 450000,
+      "waves": [ { "ships": [ { "variant": "zea_boss_ninaya_Nightdemon", "captain": "officer:9", "flagship": true } ] } ],
+      "drops": [ { "group": "rare_tech", "chances": 1 } ],
+      "unlock": { "hulls": ["zea_boss_ninaya"] }
+    },
+    {
+      "id": "kol_nineveh", "name": "Nineveh's Black Site Fleet", "source": "Knights of Ludd", "requiresMods": ["knights_of_ludd"],
+      "faction": "tritachyon", "difficulty": "Extreme",
+      "description": "The last Tri-Tachyon black site prototype with its fleet.",
+      "credits": 900000,
+      "waves": [ { "ships": [ { "variant": "zea_boss_nineveh_Souleater", "captain": "officer:10", "flagship": true } ],
+                   "generated": [ { "faction": "tritachyon", "points": 150, "quality": 1.0, "smods": 2 } ] } ],
+      "drops": [ { "group": "rare_tech", "chances": 2 } ],
+      "unlock": { "hulls": ["zea_boss_nineveh"] }
+    },
+    {
+      "id": "kol_hammer", "name": "Hammer of Ludd", "source": "Knights of Ludd", "requiresMods": ["knights_of_ludd"],
+      "faction": "luddic_path", "difficulty": "Hard",
+      "description": "The Pather Invictus and its zealots.",
+      "credits": 500000,
+      "waves": [ { "ships": [ { "variant": "kol_invictus_lp_Hallowed", "captain": "officer:8", "personality": "reckless", "flagship": true } ],
+                   "generated": [ { "faction": "luddic_path", "points": 200, "quality": 0.8 } ] } ],
+      "unlock": { "hulls": ["kol_invictus_lp"] }
+    },
+    {
+      "id": "tahlan_horde", "name": "The Demonic Horde", "source": "Tahlan Shipworks", "requiresMods": ["tahlan"],
+      "faction": "tahlan_legioinfernalis", "difficulty": "Hard",
+      "description": "Lady Cassandra's Legio fleet with its daemons.",
+      "credits": 600000,
+      "waves": [ { "ships": [ { "variant": "tahlan_DunScaith_elite", "captain": "officer:8", "flagship": true, "name": "Lady Cassandra" } ],
+                   "generated": [ { "faction": "tahlan_legioinfernalis", "points": 180, "quality": 1.0 } ] },
+                 { "name": "Daemons", "generated": [ { "faction": "tahlan_legiodaemons", "points": 120, "quality": 1.0 } ] } ],
+      "unlock": { "hulls": ["tahlan_DunScaith"] }
+    },
+    {
+      "id": "tahlan_scathach", "name": "Sovereign of Hel", "source": "Tahlan Shipworks", "requiresMods": ["tahlan"],
+      "faction": "tahlan_legioelite", "difficulty": "Extreme",
+      "description": "The Scathach Daemon and its royal entourage.",
+      "credits": 1000000,
+      "waves": [ { "ships": [ { "variant": "tahlan_scathach_wrathbringer", "captain": "officer:10", "flagship": true } ],
+                   "generated": [ { "faction": "tahlan_legioinfernalis", "points": 200, "quality": 1.0 } ] } ],
+      "unlock": { "hulls": ["tahlan_scathach"] }
+    },
+    {
+      "id": "ls_hollow", "name": "The Hollow", "source": "Lost.Sector", "requiresMods": ["lost.sector"],
+      "faction": "enigma", "difficulty": "Hard",
+      "description": "The Void phase fleet from the abyss.",
+      "credits": 600000,
+      "waves": [ { "ships": [
+        { "variant": "nskr_reverie_boss_std", "captain": "core:alpha_core", "flagship": true },
+        { "variant": "nskr_harbinger_boss_std", "count": 2, "captain": "core:beta_core" },
+        { "variant": "nskr_afflictor_boss_std", "count": 2, "captain": "core:beta_core" } ] } ],
+      "unlock": { "hulls": ["nskr_reverie_boss"] }
+    },
+    {
+      "id": "ls_eternity", "name": "Shadows of Tomorrow", "source": "Lost.Sector", "requiresMods": ["lost.sector"],
+      "faction": "enigma", "difficulty": "Extreme",
+      "description": "The Eternity and the Enigma fleet around it.",
+      "credits": 1000000,
+      "waves": [ { "ships": [
+        { "variant": "nskr_eternity_boss", "captain": "core:alpha_core", "flagship": true },
+        { "variant": "nskr_minokawa_boss", "captain": "core:alpha_core" },
+        { "variant": "nskr_sovereign_boss", "captain": "core:alpha_core" },
+        { "variant": "nskr_nemesis_boss", "captain": "core:beta_core" },
+        { "variant": "nskr_widow_boss", "count": 2, "captain": "core:beta_core" } ] } ],
+      "unlock": { "hulls": ["nskr_eternity"] }
+    },
+    {
+      "id": "ls_helios", "name": "Project Helios", "source": "Lost.Sector", "requiresMods": ["lost.sector"],
+      "faction": "remnant", "difficulty": "Hard",
+      "description": "The Remnant mothership and its escort.",
+      "credits": 600000,
+      "waves": [ { "ships": [ { "variant": "nskr_sunburst_boss", "captain": "core:alpha_core", "flagship": true } ],
+                   "generated": [ { "faction": "remnant", "points": 120, "quality": 1.0, "core": "alpha_core" } ] } ],
+      "drops": [ { "group": "rem_weapons2", "chances": 2 } ],
+      "unlock": { "hulls": ["nskr_sunburst"] }
+    },
+    {
+      "id": "et_fortress", "name": "The Invincible Fortress", "source": "Emergent Threats", "requiresMods": ["EmergentThreats_Vice"],
+      "faction": "vice_lions_guard", "difficulty": "Extreme",
+      "description": "The Lion's Guard flagship and its guard fleet.",
+      "credits": 1000000,
+      "waves": [ { "ships": [ { "variant": "vice_invictus_lg_boss", "captain": "officer:10", "flagship": true } ],
+                   "generated": [ { "faction": "lions_guard", "points": 250, "quality": 1.0, "smods": 1 } ] } ],
+      "unlock": { "hulls": ["vice_invictus_lg"] }
+    },
+    {
+      "id": "et_kalachakra", "name": "A Thousand Cuts", "source": "Emergent Threats", "requiresMods": ["EmergentThreats_Vice"],
+      "faction": "diamond_nexus_carrier", "difficulty": "Hard",
+      "description": "The Kalachakra and its carrier group.",
+      "credits": 500000,
+      "waves": [ { "ships": [ { "variant": "vice_mokosh_mission", "captain": "officer:9", "flagship": true } ],
+                   "generated": [ { "faction": "tritachyon", "points": 200, "quality": 1.0 } ] } ],
+      "unlock": { "hulls": ["vice_mokosh"] }
+    },
+    {
+      "id": "et_kazeron", "name": "Faith and Fury", "source": "Emergent Threats", "requiresMods": ["EmergentThreats_Vice"],
+      "faction": "vice_light_of_ludd", "difficulty": "Hard",
+      "description": "The captured Pride of Kazeron and its Luddic fleet.",
+      "credits": 600000,
+      "waves": [ { "ships": [ { "variant": "vice_proteus_captured", "captain": "officer:9", "flagship": true } ],
+                   "generated": [ { "faction": "luddic_church", "points": 220, "quality": 0.8 } ] } ],
+      "unlock": { "hulls": ["vice_proteus"] }
+    },
+    {
+      "id": "et_azure_fire", "name": "To Hunt a White Whale", "source": "Emergent Threats", "requiresMods": ["EmergentThreats_Vice"],
+      "faction": "pirates", "difficulty": "Medium",
+      "description": "The Azure Fire and its pirate pack.",
+      "credits": 350000,
+      "waves": [ { "ships": [ { "variant": "vice_the_azure_fire", "captain": "officer:8", "flagship": true } ],
+                   "generated": [ { "faction": "pirates", "points": 150, "quality": 0.6 } ] } ],
+      "unlock": { "hulls": ["vice_mimesis"] }
+    },
+    {
+      "id": "et_event_horizon", "name": "Gaining Vantage", "source": "Emergent Threats", "requiresMods": ["EmergentThreats_Vice"],
+      "faction": "vantage_group", "difficulty": "Hard",
+      "description": "The Event Horizon and its corporate escort.",
+      "credits": 550000,
+      "waves": [ { "ships": [ { "variant": "vice_resplendent_crewed", "captain": "officer:9", "flagship": true } ],
+                   "generated": [ { "faction": "tritachyon", "points": 200, "quality": 1.0 } ] } ],
+      "unlock": { "hulls": ["vice_resplendent_ex"] }
+    },
+    {
+      "id": "ix_glorious_purpose", "name": "A Theory of Mind", "source": "Emergent Threats: IX Revival", "requiresMods": ["EmergentThreats_IX_Revival"],
+      "faction": "ix_remnant_hvb", "difficulty": "Hard",
+      "description": "HGS Glorious Purpose, a Radiant in IX colors, with Remnant escorts.",
+      "credits": 550000,
+      "waves": [ { "ships": [ { "variant": "radiant_ix_hvb", "captain": "core:alpha_core", "flagship": true } ],
+                   "generated": [ { "faction": "remnant", "points": 180, "quality": 1.0, "core": "alpha_core" } ] } ],
+      "unlock": { "hulls": ["radiant_ix_hvb"] }
+    },
+    {
+      "id": "swp_zeus", "name": "Zeus", "source": "Ship/Weapon Pack", "requiresMods": ["swp"],
+      "faction": "famous_bounty", "difficulty": "Extreme",
+      "description": "The last famous bounty: a Paragon with a Conquest and an Onslaught at its side.",
+      "credits": 1000000,
+      "waves": [ { "ships": [
+        { "variant": "swp_boss_paragon_cus", "captain": "officer:10", "personality": "aggressive", "flagship": true },
+        { "variant": "swp_boss_conquest_cus", "captain": "officer:8" },
+        { "variant": "swp_boss_onslaught_cus", "captain": "officer:8" } ] } ],
+      "unlock": { "hulls": ["swp_boss_paragon"] }
+    },
+    {
+      "id": "swp_leviathan", "name": "Leviathan", "source": "Ship/Weapon Pack", "requiresMods": ["swp"],
+      "faction": "famous_bounty", "difficulty": "Medium",
+      "description": "The armed super-freighter and its escort.",
+      "credits": 300000,
+      "waves": [ { "ships": [ { "variant": "swp_boss_atlas_cus", "captain": "officer:7", "personality": "cautious", "flagship": true } ],
+                   "generated": [ { "faction": "pirates", "points": 120, "quality": 0.6 } ] } ],
+      "unlock": { "hulls": ["swp_boss_atlas"] }
+    },
+    {
+      "id": "swp_emperor", "name": "Emperor", "source": "Ship/Weapon Pack", "requiresMods": ["swp"],
+      "faction": "famous_bounty", "difficulty": "Hard",
+      "description": "The rebuilt Dominator and its Hegemony deserters.",
+      "credits": 400000,
+      "waves": [ { "ships": [ { "variant": "swp_boss_dominator_cus", "captain": "officer:8", "personality": "aggressive", "flagship": true } ],
+                   "generated": [ { "faction": "hegemony", "points": 150, "quality": 0.8 } ] } ],
+      "unlock": { "hulls": ["swp_boss_dominator"] }
+    },
+    {
+      "id": "swp_lucifer", "name": "Lucifer", "source": "Ship/Weapon Pack", "requiresMods": ["swp"],
+      "faction": "famous_bounty", "difficulty": "Hard",
+      "description": "The Doom that hunts alone, with a few pirates trailing it.",
+      "credits": 400000,
+      "waves": [ { "ships": [ { "variant": "swp_boss_doom_cus", "captain": "officer:9", "personality": "reckless", "flagship": true } ],
+                   "generated": [ { "faction": "pirates", "points": 100, "quality": 0.6 } ] } ],
+      "unlock": { "hulls": ["swp_boss_doom"] }
+    },
+    {
+      "id": "swp_framebreaker", "name": "Framebreaker", "source": "Ship/Weapon Pack", "requiresMods": ["swp"],
+      "faction": "famous_bounty", "difficulty": "Hard",
+      "description": "The Pather Onslaught and its zealot fleet.",
+      "credits": 450000,
+      "waves": [ { "ships": [ { "variant": "swp_boss_onslaught_luddic_path_cus", "captain": "officer:9", "personality": "reckless", "flagship": true } ],
+                   "generated": [ { "faction": "luddic_path", "points": 150, "quality": 0.6 } ] } ],
+      "unlock": { "hulls": ["swp_boss_onslaught_luddic_path"] }
+    },
+    {
+      "id": "swp_iliad", "name": "Iliad", "source": "Ship/Weapon Pack", "requiresMods": ["swp"],
+      "faction": "famous_bounty", "difficulty": "Hard",
+      "description": "The rebuilt Odyssey and its mercenary fleet.",
+      "credits": 450000,
+      "waves": [ { "ships": [ { "variant": "swp_boss_odyssey_cus", "captain": "officer:9", "flagship": true } ],
+                   "generated": [ { "faction": "independent", "points": 150, "quality": 0.8 } ] } ],
+      "unlock": { "hulls": ["swp_boss_odyssey"] }
+    },
+    {
+      "id": "bb_diabolos", "name": "Diabolos Corps", "source": "Sephira Conclave", "requiresMods": ["bb_plus"],
+      "faction": "blade_breakers", "difficulty": "Extreme",
+      "description": "The planet-eclipsing superdreadnought and its Blade Breakers.",
+      "credits": 1200000,
+      "waves": [ { "ships": [ { "variant": "bbplus_catastrophe_planeteclipser", "captain": "officer:10", "flagship": true } ],
+                   "generated": [ { "faction": "blade_breakers", "points": 220, "quality": 1.0 } ] } ],
+      "unlock": { "hulls": ["bbplus_catastrophe"] }
+    },
+    {
+      "id": "bb_noctiluca", "name": "BCS-EX Noctiluca", "source": "Sephira Conclave", "requiresMods": ["bb_plus"],
+      "faction": "blade_breakers", "difficulty": "Hard",
+      "description": "The experimental Asymptote and its escort.",
+      "credits": 600000,
+      "waves": [ { "ships": [ { "variant": "bbplus_asymptote_exp", "captain": "officer:9", "flagship": true } ],
+                   "generated": [ { "faction": "blade_breakers", "points": 140, "quality": 1.0 } ] } ],
+      "unlock": { "hulls": ["bbplus_asymptote"] }
+    },
+    {
+      "id": "bb_anamnesis", "name": "BCS-13 Anamnesis", "source": "Sephira Conclave", "requiresMods": ["bb_plus"],
+      "faction": "blade_breakers", "difficulty": "Extreme",
+      "description": "The fallen Alter and its escort.",
+      "credits": 800000,
+      "waves": [ { "ships": [ { "variant": "bbplus_alter_fallen", "captain": "officer:10", "flagship": true } ],
+                   "generated": [ { "faction": "blade_breakers", "points": 180, "quality": 1.0 } ] } ],
+      "unlock": { "hulls": ["bbplus_alter"] }
+    },
+    {
+      "id": "dse_ardent", "name": "The Ardent", "source": "Deep Space Encounters", "requiresMods": ["DSE"],
+      "faction": "remnant", "difficulty": "Hard",
+      "description": "The mobile Remnant nexus and its auxiliaries.",
+      "credits": 600000,
+      "waves": [ { "ships": [ { "variant": "DSE_ardent_experimental", "captain": "core:alpha_core", "flagship": true } ],
+                   "generated": [ { "faction": "remnant", "points": 150, "quality": 1.0, "core": "alpha_core" } ] } ],
+      "drops": [ { "group": "rem_weapons2", "chances": 2 }, { "group": "ai_cores3", "chances": 1 } ],
+      "unlock": { "hulls": ["DSE_ardent"] }
+    },
+    {
+      "id": "dse_pangea", "name": "The Pangea", "source": "Deep Space Encounters", "requiresMods": ["DSE"],
+      "faction": "derelict", "difficulty": "Medium",
+      "description": "The derelict super-carrier and its drones.",
+      "credits": 300000,
+      "waves": [ { "ships": [ { "variant": "DSE_pangea_standard", "captain": "core:alpha_core", "flagship": true } ],
+                   "generated": [ { "faction": "derelict", "points": 60, "quality": 0.5 } ] } ],
+      "unlock": { "hulls": ["DSE_pangea"] }
+    },
+    {
+      "id": "dse_agony", "name": "Test Site Gamma", "source": "Deep Space Encounters", "requiresMods": ["DSE"],
+      "faction": "derelict", "difficulty": "Hard",
+      "description": "The Agony and its test site escorts: Misery, Anguish and Woe.",
+      "credits": 450000,
+      "waves": [ { "ships": [
+        { "variant": "DSE_agony_experimental", "captain": "core:alpha_core", "flagship": true },
+        { "variant": "DSE_misery_attack", "captain": "core:beta_core" },
+        { "variant": "DSE_anguish_attack", "captain": "core:beta_core" },
+        { "variant": "DSE_woe_balanced", "captain": "core:gamma_core" } ] } ],
+      "unlock": { "hulls": ["DSE_agony"] }
+    },
+    {
+      "id": "jdp_penrose", "name": "The Penrose", "source": "JaydeePiracy", "requiresMods": ["jaydeepiracy"],
+      "faction": "omega", "difficulty": "Extreme",
+      "description": "The Omega Penrose with two Laplace's Demons.",
+      "credits": 1200000,
+      "waves": [ { "ships": [
+        { "variant": "jdp_penrose_Omega", "captain": "core:omega_core", "flagship": true },
+        { "variant": "jdp_laplacian_Demon", "count": 2, "captain": "core:omega_core" } ] } ],
+      "drops": [ { "group": "omega_weapons_medium", "chances": 2 }, { "group": "omega_weapons_large", "chances": 1 } ],
+      "items": [ { "type": "commodity", "id": "omega_core", "chance": 0.5, "requiresMod": "omega_core_everywhere|astral_ascension_renewed" } ],
+      "unlock": { "hulls": ["jdp_penrose", "jdp_laplacian"] }
+    },
+    {
+      "id": "nex_silverlight", "name": "Salvation", "source": "Nexerelin", "requiresMods": ["nexerelin"],
+      "faction": "tritachyon", "difficulty": "Extreme",
+      "description": "Mauve Towering's TTDS Silverlight and its Remnant guard.",
+      "credits": 900000,
+      "waves": [ { "ships": [ { "variant": "nex_silverlight_Ascendant", "captain": "officer:10", "flagship": true, "name": "TTDS Silverlight" } ],
+                   "generated": [ { "faction": "remnant", "points": 180, "quality": 1.0, "core": "alpha_core" } ] } ],
+      "unlock": { "hulls": ["nex_silverlight"] }
+    },
+    {
+      "id": "tania_redemption", "name": "Redemption", "source": "Navarchy of Tania", "requiresMods": ["navarchy_of_tania"],
+      "faction": "tania_final_boss", "difficulty": "Extreme",
+      "description": "The Navarchy's final boss.",
+      "credits": 900000,
+      "waves": [ { "ships": [ { "variant": "tania_redemption_Holy_Boss", "captain": "officer:10", "flagship": true } ] } ],
+      "unlock": { "hulls": ["tania_redemption"] }
+    },
+    {
+      "id": "fed_river_of_time", "name": "A Dragon Reborn", "source": "The Star Federation", "requiresMods": ["star_federation"],
+      "faction": "omega", "difficulty": "Extreme",
+      "description": "SFS River of Time, rebuilt by Omega, with Facets around it.",
+      "credits": 1200000,
+      "waves": [ { "ships": [
+        { "variant": "fed_omega_capital_redeemer", "captain": "core:omega_core", "flagship": true },
+        { "variant": "facet_Attack", "count": 2, "captain": "core:omega_core" },
+        { "variant": "facet_Missile", "count": 2, "captain": "core:omega_core" } ] } ],
+      "drops": [ { "group": "omega_weapons_medium", "chances": 2 } ],
+      "items": [ { "type": "commodity", "id": "omega_core", "chance": 0.5, "requiresMod": "omega_core_everywhere|astral_ascension_renewed" } ],
+      "unlock": { "hulls": ["fed_omega_capital"] }
+    },
+    {
+      "id": "hsi_life", "name": "Nova of Eridanus", "source": "Halo Dynamics", "requiresMods": ["HaloDynamicsShipIndustry"],
+      "faction": "HSI", "difficulty": "Extreme",
+      "description": "The HSI flagship that never retreats.",
+      "credits": 1000000,
+      "waves": [ { "ships": [ { "variant": "HSI_Life_Elite", "captain": "officer:10", "flagship": true } ],
+                   "generated": [ { "faction": "HSI", "points": 150, "quality": 1.0 } ] } ],
+      "unlock": { "hulls": ["HSI_Life"] }
+    }
+  ]
+}

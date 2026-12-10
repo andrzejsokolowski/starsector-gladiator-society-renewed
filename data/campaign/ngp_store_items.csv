@@ -1,0 +1,27 @@
+id,tab,name,description,cost,stock,requiresMod,kind,target,amount,icon,requiresAchievement
+gsr_store_night_fury,Gladiator Society,Night Fury,A fast unique frigate with a phase skimmer. Joins your fleet.,15,1,gladiator_society_renewed,ship,gsr_night_fury_Assault,1,,gsr_prize_night_fury
+gsr_store_samurai,Gladiator Society,Samurai,A heavy unique destroyer whose system doubles ballistic rate of fire. Joins your fleet.,25,1,gladiator_society_renewed,ship,gsr_samurai_Standard,1,,gsr_prize_samurai
+gsr_store_cosmic_paragon,Gladiator Society,Cosmic Paragon,The Gladiator Society's top prize: a rebuilt Paragon with a burn drive. Joins your fleet.,60,1,gladiator_society_renewed,ship,gsr_cosmic_paragon_Standard,1,,gsr_prize_cosmic_paragon
+gsr_store_sw_tartarus,Gladiator Society,Tartarus LRM Launcher,A Superweapons Arsenal weapon.,15,1,gladiator_society_renewed,weapon,sw_tartarus,1,,gsr_prize_sw_tartarus
+gsr_store_sw_terror,Gladiator Society,Terror MRM Battery,A Superweapons Arsenal weapon.,15,1,gladiator_society_renewed,weapon,sw_terror,1,,gsr_prize_sw_terror
+gsr_store_sw_prismdriver,Gladiator Society,X9 Prism Driver,A Superweapons Arsenal weapon.,15,1,gladiator_society_renewed,weapon,sw_prismdriver,1,,gsr_prize_sw_prismdriver
+gsr_store_sw_tesla_coil,Gladiator Society,Xatrix Tesla Coil,A Superweapons Arsenal weapon.,15,1,gladiator_society_renewed,weapon,sw_tesla_coil,1,,gsr_prize_sw_tesla_coil
+gsr_store_sw_fusionbeam,Gladiator Society,Supercharged Fusion Beam,A Superweapons Arsenal weapon.,20,1,gladiator_society_renewed,weapon,sw_fusionbeam,1,,gsr_prize_sw_fusionbeam
+gsr_store_sw_gauss,Gladiator Society,MX Gauss Cannon,A Superweapons Arsenal weapon.,20,1,gladiator_society_renewed,weapon,sw_gauss,1,,gsr_prize_sw_gauss
+gsr_store_sw_photonlense,Gladiator Society,Photon Lens,A Superweapons Arsenal weapon.,20,1,gladiator_society_renewed,weapon,sw_photonlense,1,,gsr_prize_sw_photonlense
+gsr_store_sw_lightspear,Gladiator Society,Light Spear Accelerator,A Superweapons Arsenal weapon.,25,1,gladiator_society_renewed,weapon,sw_lightspear,1,,gsr_prize_sw_lightspear
+gsr_store_sw_devastator,Gladiator Society,Devastator Lance,A Superweapons Arsenal weapon.,25,1,gladiator_society_renewed,weapon,sw_devastator,1,,gsr_prize_sw_devastator
+gsr_store_sw_railgun,Gladiator Society,Electromagnetic Railgun,A Superweapons Arsenal weapon.,25,1,gladiator_society_renewed,weapon,sw_railgun,1,,gsr_prize_sw_railgun
+gsr_store_sw_hyperpulse,Gladiator Society,Hyperpulse Repeater,A Superweapons Arsenal weapon.,25,1,gladiator_society_renewed,weapon,sw_hyperpulse,1,,gsr_prize_sw_hyperpulse
+gsr_store_sw_novax,Gladiator Society,NovaX Defense System,A Superweapons Arsenal weapon.,25,1,gladiator_society_renewed,weapon,sw_novax,1,,gsr_prize_sw_novax
+gsr_store_sw_phalanx,Gladiator Society,Phalanx Particle Cannon,A Superweapons Arsenal weapon.,30,1,gladiator_society_renewed,weapon,sw_phalanx,1,,gsr_prize_sw_phalanx
+gsr_store_sw_plasmastorm,Gladiator Society,Plasma Storm,A Superweapons Arsenal weapon.,30,1,gladiator_society_renewed,weapon,sw_plasmastorm,1,,gsr_prize_sw_plasmastorm
+gsr_store_sw_bfg,Gladiator Society,BFG-Ultra,A Superweapons Arsenal weapon.,30,1,gladiator_society_renewed,weapon,sw_bfg,1,,gsr_prize_sw_bfg
+gsr_store_sw_blackhole,Gladiator Society,GR-890 Black Hole Generator,A Superweapons Arsenal weapon.,40,1,gladiator_society_renewed,weapon,sw_blackhole,1,,gsr_prize_sw_blackhole
+gsr_store_sw_supernova,Gladiator Society,XC-T45 Supernova Launcher,A Superweapons Arsenal weapon.,40,1,gladiator_society_renewed,weapon,sw_supernova,1,,gsr_prize_sw_supernova
+gsr_store_sw_reflective_shield,Gladiator Society,WM-70 Reflective Shield,A Superweapons Arsenal weapon.,40,1,gladiator_society_renewed,weapon,sw_reflective_shield,1,,gsr_prize_sw_reflective_shield
+gsr_store_sw_clustertorpedo,Gladiator Society,XC-T61 Cluster Torpedo,A Superweapons Arsenal weapon.,40,1,gladiator_society_renewed,weapon,sw_clustertorpedo,1,,gsr_prize_sw_clustertorpedo
+gsr_store_sw_lightning_storm,Gladiator Society,Lightning Storm Generator,A Superweapons Arsenal weapon.,40,1,gladiator_society_renewed,weapon,sw_lightning_storm,1,,gsr_prize_sw_lightning_storm
+gsr_store_sw_positronlens,Gladiator Society,Positron Lens,A Superweapons Arsenal weapon.,50,1,gladiator_society_renewed,weapon,sw_positronlens,1,,gsr_prize_sw_positronlens
+gsr_store_sw_flash,Gladiator Society,Z950 Flash,A Superweapons Arsenal weapon.,50,1,gladiator_society_renewed,weapon,sw_flash,1,,gsr_prize_sw_flash
+gsr_store_sw_annihilator,Gladiator Society,Annihilator Hyperlance,A Superweapons Arsenal weapon.,50,1,gladiator_society_renewed,weapon,sw_annihilator,1,,gsr_prize_sw_annihilator

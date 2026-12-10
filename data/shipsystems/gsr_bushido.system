@@ -1,0 +1,17 @@
+{
+	"id":"gsr_bushido",
+	"type":"STAT_MOD",
+	"aiType":"WEAPON_BOOST",
+
+	"statsScript":"gladiatorrenewed.ships.BushidoStats",
+
+	"weaponGlowColor":[255,200,0,155],
+	"weaponTypes":[BALLISTIC],
+
+	"engineGlowLengthMult":1.5,
+	"engineGlowWidthMult":1.2,
+	"engineGlowGlowMult":2,
+
+	"useSound":"system_ammo_feeder",
+	"outOfUsesSound":"gun_out_of_ammo",
+}
