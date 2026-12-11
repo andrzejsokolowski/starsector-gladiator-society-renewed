@@ -30,9 +30,12 @@ public final class Catalog {
     private static List<BattleSpec> fleetBattles = Collections.emptyList();
     private static List<BattleSpec> abyss = Collections.emptyList();
     private static EndlessConfig endless;
+    private static EndlessConfig ridiculous;
     private static Map<String, Prize> prizes = Collections.emptyMap();
     private static Map<String, List<ItemEntry>> pools = Collections.emptyMap();
     private static List<String> heatLadder = Collections.emptyList();
+    private static List<String> neverRecoverHullTags = Collections.emptyList();
+    private static List<String> neverRecoverHulls = Collections.emptyList();
 
     private Catalog() {}
 
@@ -41,12 +44,15 @@ public final class Catalog {
         bosses = loadFights("bosses.json", "bosses", BattleSpec.Category.BOSS);
         fleetBattles = loadFights("fleet_battles.json", "battles", BattleSpec.Category.FLEET);
         abyss = loadFights("abyss.json", "fights", BattleSpec.Category.ABYSS);
-        loadEndless();
+        endless = loadWaveRun("endless.json");
+        ridiculous = loadWaveRun("ridiculous.json");
         loadPrizes();
         loadHeat();
+        loadArena();
         LOG.info("Gladiator Society - Renewed: " + bounties.size() + " bounties, " + bosses.size() + " bosses, "
                 + fleetBattles.size() + " fleet battles, " + abyss.size() + " abyss fights, "
-                + (endless == null ? 0 : endless.waves.size()) + " endless waves, " + prizes.size() + " prizes");
+                + (endless == null ? 0 : endless.waves.size()) + " endless waves, "
+                + (ridiculous == null ? 0 : ridiculous.waves.size()) + " ridiculous waves, " + prizes.size() + " prizes");
     }
 
     public static List<BattleSpec> bounties() { return bounties; }
@@ -54,6 +60,16 @@ public final class Catalog {
     public static List<BattleSpec> fleetBattles() { return fleetBattles; }
     public static List<BattleSpec> abyss() { return abyss; }
     public static EndlessConfig endless() { return endless; }
+    public static EndlessConfig ridiculous() { return ridiculous; }
+    public static List<String> neverRecoverHullTags() { return neverRecoverHullTags; }
+    public static List<String> neverRecoverHulls() { return neverRecoverHulls; }
+
+    /** The run config of a wave-run category (Endless or Ridiculous), or null. */
+    public static EndlessConfig waveRun(BattleSpec.Category category) {
+        if (category == BattleSpec.Category.ENDLESS) return endless;
+        if (category == BattleSpec.Category.RIDICULOUS) return ridiculous;
+        return null;
+    }
     public static Prize prize(String id) { return prizes.get(id); }
     public static Map<String, Prize> prizes() { return prizes; }
     public static List<ItemEntry> pool(String id) { List<ItemEntry> p = pools.get(id); return p == null ? Collections.<ItemEntry>emptyList() : p; }
@@ -133,37 +149,36 @@ public final class Catalog {
         }
     }
 
-    private static void loadEndless() {
-        JSONObject root = read("endless.json");
-        if (root == null) {
-            endless = null;
-            return;
-        }
-        List<String> factions = new ArrayList<>();
-        for (JSONObject f : Json.objects(root, "factions")) {
-            String id = Json.str(f, "id", null);
-            if (id != null && modOn(Json.str(f, "requiresMod", null))) factions.add(id);
-        }
-        EndlessConfig config = EndlessConfig.from(root, factions);
-        // Fixed ships of a missing mod: the wave falls back to its "fallback" entry, read here.
+    private static EndlessConfig loadWaveRun(String file) {
+        JSONObject root = read(file);
+        if (root == null) return null;
         List<WaveSpec> waves = new ArrayList<>();
-        List<JSONObject> raw = Json.objects(root, "waves");
-        for (int i = 0; i < config.waves.size(); i++) {
-            WaveSpec wave = config.waves.get(i);
-            JSONObject json = raw.get(i);
-            boolean ok = modOn(Json.str(json, "requiresMod", null));
-            for (ShipEntry s : wave.ships) if (!variantExists(s.variant)) ok = false;
-            if (!ok) {
-                JSONObject fallback = json.optJSONObject("fallback");
-                wave = fallback == null ? new WaveSpec(wave.name, new ArrayList<ShipEntry>(), wave.groups) : WaveSpec.from(fallback);
-                List<ShipEntry> kept = new ArrayList<>();
-                for (ShipEntry s : wave.ships) if (variantExists(s.variant)) kept.add(s);
-                wave = new WaveSpec(wave.name, kept, wave.groups);
-            }
-            waves.add(wave);
+        for (JSONObject w : Json.objects(root, "waves")) waves.add(resolve(WaveSpec.from(w), 0));
+        if (waves.isEmpty()) return null;
+        return EndlessConfig.from(root, waves);
+    }
+
+    /**
+     * A wave whose mod or listed ship is missing becomes its fallback (which can have a fallback of its own);
+     * listed ships the game does not have are dropped. Carry and clearAll stay with the wave's place in the run.
+     */
+    static WaveSpec resolve(WaveSpec wave, int depth) {
+        boolean ok = modOn(wave.requiresMod);
+        for (ShipEntry s : wave.ships) if (!variantExists(s.variant)) ok = false;
+        WaveSpec use = wave;
+        if (!ok) {
+            use = wave.fallback != null && depth < 4 ? resolve(wave.fallback, depth + 1) : wave;
         }
-        endless = new EndlessConfig(waves, factions, config.milestones, config.creditsPerWaveSquared,
-                config.finalCredits, config.drops);
+        List<ShipEntry> kept = new ArrayList<>();
+        for (ShipEntry s : use.ships) if (variantExists(s.variant)) kept.add(s);
+        String name = use.name != null ? use.name : wave.name;
+        return new WaveSpec(name, kept, use.groups, wave.carry, wave.clearAll || use.clearAll, null, null);
+    }
+
+    private static void loadArena() {
+        JSONObject root = read("arena.json");
+        neverRecoverHullTags = root == null ? Collections.<String>emptyList() : Collections.unmodifiableList(Json.strings(root, "neverRecoverHullTags"));
+        neverRecoverHulls = root == null ? Collections.<String>emptyList() : Collections.unmodifiableList(Json.strings(root, "neverRecoverHulls"));
     }
 
     private static void loadPrizes() {

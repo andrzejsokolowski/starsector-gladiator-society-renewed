@@ -1,8 +1,12 @@
 package gladiatorrenewed.battle;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 
 import org.apache.log4j.Logger;
 
@@ -31,6 +35,7 @@ import gladiatorrenewed.content.BattleSpec;
 import gladiatorrenewed.content.Catalog;
 import gladiatorrenewed.content.DropEntry;
 import gladiatorrenewed.content.GroupEntry;
+import gladiatorrenewed.content.Prize;
 import gladiatorrenewed.content.RuleSet;
 import gladiatorrenewed.content.ShipEntry;
 import gladiatorrenewed.content.WaveSpec;
@@ -43,6 +48,8 @@ import gladiatorrenewed.content.WaveSpec;
 public final class ArenaBattle {
 
     private static final Logger LOG = Global.getLogger(ArenaBattle.class);
+    /** Copies of a unique prize weapon mounted on the enemy ships that carry it. */
+    private static final int CARRIED_COPIES = 2;
 
     /** What the arena menu does when the encounter is over. */
     public interface Return {
@@ -58,17 +65,38 @@ public final class ArenaBattle {
         CampaignFleetAPI fleet = FleetFactoryV3.createEmptyFleet(faction.getId(), FleetTypes.PATROL_LARGE, null);
         BattleState state = new BattleState(spec, fleet, heatSteps);
         FleetMemberAPI flagship = null;
+        Refit.Pools pools = spec.ridiculous ? Refit.Pools.build() : null;
         for (int w = 0; w < spec.waves.size(); w++) {
             WaveSpec wave = spec.waves.get(w);
             List<FleetMemberAPI> members = new ArrayList<>();
-            for (ShipEntry ship : wave.ships) members.addAll(FleetBuilder.members(ship, faction.getId(), random));
+            Set<FleetMemberAPI> noRecover = Collections.newSetFromMap(new IdentityHashMap<FleetMemberAPI, Boolean>());
+            Map<FleetMemberAPI, ShipEntry> entryOf = new IdentityHashMap<>();
+            for (ShipEntry ship : wave.ships) {
+                List<FleetMemberAPI> made = FleetBuilder.members(ship, faction.getId(), random);
+                // Bosses and their named ships never join the player's fleet.
+                if (ship.noRecover || spec.category == BattleSpec.Category.BOSS) noRecover.addAll(made);
+                for (FleetMemberAPI m : made) entryOf.put(m, ship);
+                members.addAll(made);
+            }
             for (GroupEntry group : wave.groups) members.addAll(FleetBuilder.generate(group, random));
             if (members.isEmpty()) {
                 // A faction that cannot build a fleet would leave the wave empty: pirates fight it instead.
                 for (GroupEntry group : wave.groups) members.addAll(FleetBuilder.generate(group.withFaction("pirates"), random));
             }
             if (members.isEmpty()) continue;
-            boolean firstWave = state.waveCount() == 0;
+            int index = state.waveCount();
+            if (pools != null) {
+                for (FleetMemberAPI m : members) {
+                    try {
+                        Refit.ridiculous(m, entryOf.get(m), pools, random);
+                    } catch (Throwable t) {
+                        LOG.warn("Gladiator Society - Renewed: could not refit " + m.getHullId(), t);
+                    }
+                }
+            }
+            carry(state, wave, members, noRecover, index, pools, random);
+            boolean firstWave = index == 0;
+            boolean waitForAll = wave.clearAll || spec.ridiculous;
             for (FleetMemberAPI m : members) {
                 // Adding a member to a fleet clears its flagship mark: remember the one the fight file asked for.
                 if (firstWave && flagship == null && m.isFlagship()) flagship = m;
@@ -79,9 +107,12 @@ public final class ArenaBattle {
                 m.setOwner(1);
                 m.getRepairTracker().setCR(m.getRepairTracker().getMaxCR());
                 if (!firstWave) m.getRepairTracker().setMothballed(true);
-                if (random.nextFloat() >= Settings.recoveryChance) FleetBuilder.unboardable(m);
+                if (m.getHullSpec().hasTag("omega")) waitForAll = true;
+                if (spec.noRecovery || noRecover.contains(m) || Recovery.never(m) || random.nextFloat() >= Settings.recoveryChance) {
+                    FleetBuilder.unboardable(m);
+                }
             }
-            state.addWave(members);
+            state.addWave(members, waitForAll, wave.name);
         }
         if (state.waveCount() == 0) return null;
         if (flagship == null) flagship = state.waves.get(0).get(0);
@@ -117,6 +148,31 @@ public final class ArenaBattle {
         fleet.getFleetData().setSyncNeeded();
         fleet.getFleetData().syncIfNeeded();
         return state;
+    }
+
+    /**
+     * Unique prize weapons this wave carries: mounted on its biggest ships that can take them (never recoverable),
+     * so they drop when those ships are beaten. A prize no ship can carry is given when the wave is beaten instead.
+     * Prizes already won are not carried again.
+     */
+    private static void carry(BattleState state, WaveSpec wave, List<FleetMemberAPI> members,
+                              Set<FleetMemberAPI> noRecover, int index, Refit.Pools pools, Random random) {
+        for (String prizeId : wave.carry) {
+            Prize prize = Catalog.prize(prizeId);
+            if (prize == null || prize.item == null || Progress.has("prize:" + prizeId)) continue;
+            if (state.carriedWeapons.containsValue(prizeId) || state.loosePrizes.containsKey(prizeId)) continue;
+            List<FleetMemberAPI> carriers = "weapon".equals(prize.item.type)
+                    ? Refit.mountCarriers(members, Refit.weapon(prize.item.id), CARRIED_COPIES)
+                    : new ArrayList<FleetMemberAPI>();
+            if (carriers.isEmpty()) {
+                state.loosePrizes.put(prizeId, index);
+            } else {
+                state.carriedWeapons.put(prize.item.id, prizeId);
+                noRecover.addAll(carriers);
+                // A carrier drops every weapon it has: it carries no other prize weapon, so one ship gives one prize.
+                for (FleetMemberAPI c : carriers) Refit.stripOtherPrizes(c, prize.item.id, pools, random);
+            }
+        }
     }
 
     /** The fight's rules: its own set plus boss heat. */
@@ -162,13 +218,13 @@ public final class ArenaBattle {
         config.lootCredits = false;
         config.withSalvage = true;
         config.dismissOnLeave = false;
-        config.printXPToDialog = true;
+        config.printXPToDialog = false;
         config.firstTimeEngageOptionText = "Begin the fight";
         config.afterFirstTimeEngageOptionText = "Fight on";
         config.noSalvageLeaveOptionText = "Back to the arena";
         config.salvageRandom = new Random();
 
-        final FleetInteractionDialogPluginImpl plugin = new FleetInteractionDialogPluginImpl(config);
+        final FleetInteractionDialogPluginImpl plugin = new ArenaEncounter(config);
         final com.fs.starfarer.api.campaign.InteractionDialogPlugin original = dialog.getPlugin();
         config.delegate = new BaseFIDDelegate() {
             @Override
@@ -181,8 +237,16 @@ public final class ArenaBattle {
 
             @Override
             public void postPlayerSalvageGeneration(InteractionDialogAPI dialog, FleetEncounterContext context, CargoAPI salvage) {
-                if (!won(context, state)) return;
-                Rewards.give(state, salvage);
+                // Salvage exists only when the player kept the field: cut it and check it for dropped prizes
+                // every time (a wave run can end with a carrier beaten but no whole wave beaten). The arena's
+                // own rewards come only with a win.
+                try {
+                    Recovery.trim(salvage, Settings.lootShare, state.carriedWeapons.keySet(), context, new Random());
+                } catch (Throwable t) {
+                    LOG.warn("Gladiator Society - Renewed: could not trim the salvage", t);
+                }
+                if (won(context, state)) Rewards.give(state, salvage);
+                Rewards.claimDroppedPrizes(state, salvage);
                 if (state.creditsGiven > 0) {
                     dialog.getTextPanel().addPara("The arena pays %s.", com.fs.starfarer.api.util.Misc.getHighlightColor(),
                             com.fs.starfarer.api.util.Misc.getDGSCredits(state.creditsGiven));
@@ -198,6 +262,7 @@ public final class ArenaBattle {
                         // The game showed no loot screen: the items wait for one back at the arena.
                         CargoAPI extra = Global.getFactory().createCargo(true);
                         Rewards.give(state, extra);
+                        Rewards.claimDroppedPrizes(state, extra);
                         if (!extra.isEmpty()) state.pendingLoot = extra;
                     }
                     Record.fight(state, won, plugin.getContext() instanceof FleetEncounterContext ? (FleetEncounterContext) plugin.getContext() : null);

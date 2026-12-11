@@ -44,6 +44,7 @@ public final class ArenaDialog implements InteractionDialogPlugin, ArenaBattle.R
     private static final String FIGHT = "gsr_fight";
     private static final String ENDLESS = "gsr_endless";
     private static final String START_RUN = "gsr_start_run";
+    private static final String RIDICULOUS = "gsr_ridiculous";
     private static final String RECORDS = "gsr_records";
 
     private final InteractionDialogPlugin stationPlugin;
@@ -54,6 +55,8 @@ public final class ArenaDialog implements InteractionDialogPlugin, ArenaBattle.R
     private BattleSpec.Category listCategory;
     private int page;
     private BattleSpec selected;
+    /** The wave run whose page is open (Endless or Ridiculous). */
+    private BattleSpec.Category runCategory = BattleSpec.Category.ENDLESS;
 
     /** A menu choice that opens a list or a fight. */
     private static final class Pick {
@@ -97,13 +100,16 @@ public final class ArenaDialog implements InteractionDialogPlugin, ArenaBattle.R
         if (Catalog.endless() != null) {
             options.addOption("Endless Battle (best: wave " + Progress.count(Progress.ENDLESS_BEST) + " of " + Catalog.endless().waves.size() + ")", ENDLESS);
         }
+        if (Catalog.ridiculous() != null && Unlocks.ridiculousOpen()) {
+            options.addOption("Ridiculous Wave Mode (best: wave " + Progress.count(Progress.RIDICULOUS_BEST) + " of " + Catalog.ridiculous().waves.size() + ")", RIDICULOUS);
+        }
         if (!Catalog.fleetBattles().isEmpty()) options.addOption("Fleet Battles", new Pick(BattleSpec.Category.FLEET, null));
         if (Unlocks.ratOn() && !Catalog.abyss().isEmpty()) {
             Pick abyss = new Pick(BattleSpec.Category.ABYSS, null);
             options.addOption("Abyss Pit", abyss);
             if (!Unlocks.abyssOpen()) {
                 options.setEnabled(abyss, false);
-                options.setTooltip(abyss, "Opens after you beat the Primordial in the abyss and hold its Primordial Core.");
+                options.setTooltip(abyss, "Opens after you beat the Primordial in the abyss.");
             }
         }
         options.addOption("Arena records", RECORDS);
@@ -207,13 +213,8 @@ public final class ArenaDialog implements InteractionDialogPlugin, ArenaBattle.R
         if (spec.credits > 0) {
             text.addPara("Purse: %s", hl, Misc.getDGSCredits(spec.credits * gladiatorrenewed.Settings.creditMult));
         }
-        for (String id : spec.prizes) {
-            Prize prize = Catalog.prize(id);
-            if (prize == null) continue;
-            if (Progress.has("prize:" + id)) text.addPara("Unique prize %s: already won", Misc.getGrayColor(), prize.name);
-            else text.addPara("Unique prize: %s", hl, prize.name);
-        }
-        text.addPara("Enemy ships beaten in an arena fight can be recovered %s of the time.", hl,
+        text.addPara("Enemy ships beaten in an arena fight can be recovered %s of the time"
+                + (spec.category == BattleSpec.Category.BOSS ? ", never the boss's own ships." : "."), hl,
                 Math.round(gladiatorrenewed.Settings.recoveryChance * 100f) + "%");
         options.addOption("Fight", FIGHT);
         options.addOption("Back", BACK_TO_LIST);
@@ -229,27 +230,39 @@ public final class ArenaDialog implements InteractionDialogPlugin, ArenaBattle.R
         return (s.count > 1 ? s.count + "x " : "") + name;
     }
 
-    private void showEndless() {
+    private void showRun(BattleSpec.Category category) {
         options.clearOptions();
-        EndlessConfig config = Catalog.endless();
-        Color hl = Misc.getHighlightColor();
-        text.addPara("Endless Battle: one battle, %s waves. A wave comes in when the one before it is nearly beaten, or after a while.", hl,
-                String.valueOf(config.waves.size()));
-        text.addPara("The run ends when you retreat or have nothing left to fight with. It counts as a win: you keep the field, recover your disabled ships and are paid for the highest wave you beat.");
-        text.addPara("Pay: %s for wave 10, %s for wave 20, %s for all %s.", hl,
-                Misc.getDGSCredits(config.creditsFor(10) * gladiatorrenewed.Settings.creditMult),
-                Misc.getDGSCredits(config.creditsFor(20) * gladiatorrenewed.Settings.creditMult),
-                Misc.getDGSCredits(config.creditsFor(config.waves.size()) * gladiatorrenewed.Settings.creditMult),
-                String.valueOf(config.waves.size()));
-        for (EndlessConfig.Milestone m : config.milestones) {
-            for (String id : m.prizes) {
-                Prize prize = Catalog.prize(id);
-                if (prize == null) continue;
-                text.addPara("Wave %s: " + (Progress.has("prize:" + id) ? "%s (already won)" : "%s"), hl, String.valueOf(m.wave), prize.name);
-            }
+        runCategory = category;
+        EndlessConfig config = Catalog.waveRun(category);
+        if (config == null) {
+            showMain();
+            return;
         }
-        text.addPara("Your best: wave %s. Runs finished: %s.", hl, String.valueOf(Progress.count(Progress.ENDLESS_BEST)),
-                String.valueOf(Progress.count(Progress.ENDLESS_RUNS)));
+        boolean ridiculous = category == BattleSpec.Category.RIDICULOUS;
+        Color hl = Misc.getHighlightColor();
+        int n = config.waves.size();
+        if (ridiculous) {
+            text.addPara("Ridiculous Wave Mode: one battle, %s waves. Every enemy carries Omega, Threat and abyssal weapons (and Superweapons Arsenal weapons when that mod is on), 4 or 5 S-mods, and an Omega core, a daemon core or a level 12 reckless officer.", hl,
+                    String.valueOf(n));
+            text.addPara("A wave comes in only when the one before it is gone, to the last ship.");
+        } else {
+            text.addPara("Endless Battle: one battle, %s waves. A wave comes in when the one before it is nearly beaten, or after a while. After an Omega wave, the next one waits until the last Omega ship is gone.", hl,
+                    String.valueOf(n));
+        }
+        text.addPara("The run ends when you retreat or have nothing left to fight with. It counts as a win: you keep the field, recover your disabled ships and are paid for the highest wave you beat.");
+        int first = Math.max(1, Math.round(n * 0.4f));
+        int second = Math.max(first + 1, Math.round(n * 0.8f));
+        float mult = gladiatorrenewed.Settings.creditMult;
+        text.addPara("Pay: %s for wave " + first + ", %s for wave " + second + ", %s for all %s.", hl,
+                Misc.getDGSCredits(config.creditsFor(first) * mult),
+                Misc.getDGSCredits(config.creditsFor(second) * mult),
+                Misc.getDGSCredits(config.creditsFor(n) * mult),
+                String.valueOf(n));
+        text.addPara("Some waves hide a prize the first time you beat them.");
+        String best = ridiculous ? Progress.RIDICULOUS_BEST : Progress.ENDLESS_BEST;
+        String runs = ridiculous ? Progress.RIDICULOUS_RUNS : Progress.ENDLESS_RUNS;
+        text.addPara("Your best: wave %s. Runs finished: %s.", hl, String.valueOf(Progress.count(best)),
+                String.valueOf(Progress.count(runs)));
         options.addOption("Start a run", START_RUN);
         options.addOption("Back", BACK_TO_MAIN);
         options.setShortcut(BACK_TO_MAIN, org.lwjgl.input.Keyboard.KEY_ESCAPE, false, false, false, true);
@@ -263,6 +276,9 @@ public final class ArenaDialog implements InteractionDialogPlugin, ArenaBattle.R
         text.addPara("Bosses beaten: %s, boss wins: %s", hl, String.valueOf(Progress.count(Progress.BOSSES_BEATEN)), String.valueOf(Progress.count(Progress.BOSS_WINS)));
         text.addPara("Fleet Battles won: %s", hl, String.valueOf(Progress.count(Progress.FLEET_BATTLES_WON)));
         text.addPara("Endless Battle best: wave %s, full runs: %s", hl, String.valueOf(Progress.count(Progress.ENDLESS_BEST)), String.valueOf(Progress.count(Progress.ENDLESS_FULL)));
+        if (Unlocks.ridiculousOpen()) {
+            text.addPara("Ridiculous Wave Mode best: wave %s, full runs: %s", hl, String.valueOf(Progress.count(Progress.RIDICULOUS_BEST)), String.valueOf(Progress.count(Progress.RIDICULOUS_FULL)));
+        }
         if (Unlocks.ratOn()) text.addPara("Abyss Pit wins: %s", hl, String.valueOf(Progress.count(Progress.ABYSS_WINS)));
         text.addPara("Credits won in the arena: %s", hl, Misc.getDGSCredits(Progress.count(Progress.CREDITS_WON)));
         options.addOption("Back", BACK_TO_MAIN);
@@ -304,7 +320,10 @@ public final class ArenaDialog implements InteractionDialogPlugin, ArenaBattle.R
                 showList(listCategory);
                 break;
             case ENDLESS:
-                showEndless();
+                showRun(BattleSpec.Category.ENDLESS);
+                break;
+            case RIDICULOUS:
+                showRun(BattleSpec.Category.RIDICULOUS);
                 break;
             case RECORDS:
                 showRecords();
@@ -313,9 +332,9 @@ public final class ArenaDialog implements InteractionDialogPlugin, ArenaBattle.R
                 if (selected != null) startFight(selected, heatSteps(selected));
                 break;
             case START_RUN: {
-                BattleSpec run = EndlessRun.build(new Random());
+                BattleSpec run = EndlessRun.build(runCategory, new Random());
                 if (run == null) {
-                    text.addPara("The Endless Battle could not be set up.", Misc.getNegativeHighlightColor());
+                    text.addPara("The run could not be set up.", Misc.getNegativeHighlightColor());
                     showMain();
                 } else {
                     startFight(run, 0);
@@ -366,7 +385,11 @@ public final class ArenaDialog implements InteractionDialogPlugin, ArenaBattle.R
                 }
             });
         }
-        if (state.spec.category == BattleSpec.Category.ENDLESS) showEndless();
+        if (state.spec.category == BattleSpec.Category.ENDLESS && Catalog.ridiculous() != null && Unlocks.ridiculousOpen()
+                && Progress.mark("ridiculous_announced")) {
+            text.addPara("You beat every wave. The Society opens %s for you.", hl, "Ridiculous Wave Mode");
+        }
+        if (state.spec.waveRun) showRun(state.spec.category);
         else if (state.spec.category == BattleSpec.Category.BOUNTY && won) showList(BattleSpec.Category.BOUNTY);
         else showDetail(state.spec);
     }

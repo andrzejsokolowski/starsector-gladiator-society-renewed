@@ -13,19 +13,24 @@
       "id": "sindrian_diktat"
     },
     {
-      "id": "luddic_church"
+      "id": "luddic_church",
+      "maxWave": 14
     },
     {
-      "id": "luddic_path"
+      "id": "luddic_path",
+      "maxWave": 14
     },
     {
-      "id": "pirates"
+      "id": "pirates",
+      "maxWave": 14
     },
     {
-      "id": "independent"
+      "id": "independent",
+      "maxWave": 14
     },
     {
-      "id": "lions_guard"
+      "id": "lions_guard",
+      "minWave": 8
     },
     {
       "id": "diableavionics"
@@ -40,13 +45,23 @@
       "id": "vic"
     },
     {
-      "id": "mayasura"
+      "id": "mayasura",
+      "minWave": 8
     },
     {
-      "id": "tahlan_legioinfernalis"
+      "id": "tahlan_legioinfernalis",
+      "minWave": 12,
+      "mix": [
+        {
+          "faction": "tahlan_legiodaemons",
+          "share": 0.35,
+          "requiresMod": "tahlan"
+        }
+      ]
     },
     {
-      "id": "blade_breakers"
+      "id": "blade_breakers",
+      "minWave": 12
     },
     {
       "id": "SCY"
@@ -61,16 +76,20 @@
       "id": "apex_design"
     },
     {
-      "id": "HSI"
+      "id": "HSI",
+      "minWave": 8
     },
     {
-      "id": "star_federation"
+      "id": "star_federation",
+      "minWave": 8
     },
     {
-      "id": "uaf"
+      "id": "uaf",
+      "minWave": 8
     },
     {
-      "id": "knights_of_ludd"
+      "id": "knights_of_ludd",
+      "minWave": 12
     },
     {
       "id": "navarchy_of_tania"
@@ -82,7 +101,8 @@
       "id": "vri"
     },
     {
-      "id": "blackrock_driveyards"
+      "id": "blackrock_driveyards",
+      "minWave": 8
     },
     {
       "id": "valkyrian"
@@ -91,14 +111,56 @@
       "id": "ora"
     },
     {
-      "id": "kesteven"
+      "id": "kesteven",
+      "minWave": 8
     },
     {
       "id": "mayorate"
     },
     {
       "id": "neutrinocorp"
+    },
+    {
+      "id": "remnant",
+      "minWave": 14
     }
+  ],
+  "guests": [
+    {
+      "wave": 7,
+      "difficulty": [
+        "Medium"
+      ]
+    },
+    {
+      "wave": 11,
+      "difficulty": [
+        "Medium",
+        "Hard"
+      ]
+    },
+    {
+      "wave": 14,
+      "difficulty": [
+        "Hard"
+      ]
+    },
+    {
+      "wave": 17,
+      "difficulty": [
+        "Hard"
+      ]
+    },
+    {
+      "wave": 22,
+      "difficulty": [
+        "Hard",
+        "Extreme"
+      ]
+    }
+  ],
+  "guestExclude": [
+    "rat_genesis"
   ],
   "waves": [
     {
@@ -195,6 +257,9 @@
           "officerLevelBonus": 1,
           "type": "patrolLarge"
         }
+      ],
+      "carry": [
+        "sw_tartarus"
       ]
     },
     {
@@ -243,6 +308,9 @@
           "officerLevelBonus": 1,
           "type": "patrolLarge"
         }
+      ],
+      "carry": [
+        "sw_terror"
       ]
     },
     {
@@ -279,6 +347,9 @@
           "officerLevelBonus": 2,
           "type": "patrolLarge"
         }
+      ],
+      "carry": [
+        "sw_railgun"
       ]
     },
     {
@@ -315,6 +386,9 @@
           "officerLevelBonus": 2,
           "type": "patrolLarge"
         }
+      ],
+      "carry": [
+        "sw_prismdriver"
       ]
     },
     {
@@ -346,6 +420,10 @@
           "count": 2,
           "captain": "core:omega_core"
         }
+      ],
+      "clearAll": true,
+      "carry": [
+        "sw_blackhole"
       ]
     },
     {
@@ -373,18 +451,6 @@
       ]
     },
     {
-      "generated": [
-        {
-          "faction": "random",
-          "points": 758,
-          "quality": 1.25,
-          "smods": 3,
-          "officerLevelBonus": 3,
-          "type": "patrolLarge"
-        }
-      ]
-    },
-    {
       "name": "Omega",
       "ships": [
         {
@@ -403,14 +469,19 @@
           "variant": "tesseract_Disruptor",
           "captain": "core:omega_core"
         }
-      ]
+      ],
+      "clearAll": true
     },
     {
-      "name": "The Penrose",
+      "name": "Black Omega",
       "requiresMod": "jaydeepiracy",
+      "clearAll": true,
+      "carry": [
+        "sw_flash"
+      ],
       "ships": [
         {
-          "variant": "jdp_penrose_Omega",
+          "variant": "tesseract_Attack",
           "captain": "core:omega_core",
           "flagship": true
         },
@@ -418,6 +489,46 @@
           "variant": "jdp_laplacian_Demon",
           "count": 2,
           "captain": "core:omega_core"
+        }
+      ],
+      "fallback": {
+        "name": "Omega",
+        "ships": [
+          {
+            "variant": "tesseract_Strike",
+            "captain": "core:omega_core"
+          },
+          {
+            "variant": "tesseract_Shieldbreaker",
+            "captain": "core:omega_core"
+          },
+          {
+            "variant": "tesseract_Defense",
+            "captain": "core:omega_core"
+          },
+          {
+            "variant": "facet_Attack",
+            "count": 2,
+            "captain": "core:omega_core"
+          },
+          {
+            "variant": "facet_Missile",
+            "count": 2,
+            "captain": "core:omega_core"
+          }
+        ]
+      }
+    },
+    {
+      "name": "The Penroses",
+      "requiresMod": "jaydeepiracy",
+      "clearAll": true,
+      "ships": [
+        {
+          "variant": "jdp_penrose_Omega",
+          "count": 2,
+          "captain": "core:omega_core",
+          "flagship": true
         }
       ],
       "fallback": {
@@ -497,9 +608,6 @@
           "type": "pool",
           "id": "colony_items"
         }
-      ],
-      "prizes": [
-        "sw_railgun"
       ]
     },
     {
@@ -523,9 +631,6 @@
           "type": "pool",
           "id": "omega_weapons"
         }
-      ],
-      "prizes": [
-        "sw_blackhole"
       ]
     },
     {
@@ -585,8 +690,7 @@
         }
       ],
       "prizes": [
-        "cosmic_paragon",
-        "sw_flash"
+        "cosmic_paragon"
       ]
     }
   ],

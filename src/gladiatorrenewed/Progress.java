@@ -32,6 +32,9 @@ public final class Progress {
     public static final String ABYSS_WINS = "abyssWins";
     public static final String CREDITS_WON = "creditsWon";
     public static final String NO_LOSS_WINS = "noLossWins";
+    public static final String RIDICULOUS_BEST = "ridiculousBest";
+    public static final String RIDICULOUS_RUNS = "ridiculousRuns";
+    public static final String RIDICULOUS_FULL = "ridiculousFull";
 
     private Progress() {}
 

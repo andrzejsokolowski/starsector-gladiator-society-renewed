@@ -9,7 +9,7 @@ import org.json.JSONObject;
 /** One arena fight as data: who you fight, in how many waves, with which rules and allies, for what pay. */
 public final class BattleSpec {
 
-    public enum Category { BOUNTY, BOSS, ENDLESS, FLEET, ABYSS }
+    public enum Category { BOUNTY, BOSS, ENDLESS, FLEET, ABYSS, RIDICULOUS }
 
     /** Bounty kinds: a plain bounty, a Pitched Challenge battle (own fleet + rule set), a Pilot Test Challenge (given ships + rule set). */
     public static final String KIND_BOUNTY = "bounty";
@@ -41,12 +41,17 @@ public final class BattleSpec {
     public final boolean heat;
     /** A wave run (Endless Battle): a retreat ends the run as a win, pay follows the highest wave beaten. */
     public final boolean waveRun;
+    /** No enemy ship of this fight can be recovered. */
+    public final boolean noRecovery;
+    /** Ridiculous Wave Mode: every enemy is refitted with exotic weapons, S-mods and a strong captain. */
+    public final boolean ridiculous;
 
     public BattleSpec(String id, Category category, String name, String captainName, String source, String faction,
                       List<String> requiresMods, String kind, String difficulty, String description, String greeting,
                       List<WaveSpec> waves, List<ShipEntry> allies, List<ShipEntry> pilot, RuleSet rules, int credits,
                       List<DropEntry> drops, List<ItemEntry> items, List<String> prizes, List<String> unlockHulls,
-                      List<String> unlockFlags, List<String> unlockSkills, boolean heat, boolean waveRun) {
+                      List<String> unlockFlags, List<String> unlockSkills, boolean heat, boolean waveRun,
+                      boolean noRecovery, boolean ridiculous) {
         this.id = id;
         this.category = category;
         this.name = name;
@@ -71,6 +76,8 @@ public final class BattleSpec {
         this.unlockSkills = Collections.unmodifiableList(unlockSkills);
         this.heat = heat;
         this.waveRun = waveRun;
+        this.noRecovery = noRecovery;
+        this.ridiculous = ridiculous;
     }
 
     public static BattleSpec from(JSONObject o, Category category) {
@@ -105,7 +112,9 @@ public final class BattleSpec {
                 Json.strings(unlock, "flags"),
                 Json.strings(unlock, "skills"),
                 Json.bool(o, "heat", category == Category.BOSS),
-                Json.bool(o, "waveRun", category == Category.ENDLESS));
+                Json.bool(o, "waveRun", category == Category.ENDLESS),
+                Json.bool(o, "noRecovery", false),
+                false);
     }
 
     private static List<ShipEntry> ships(JSONObject o, String key) {
@@ -127,13 +136,13 @@ public final class BattleSpec {
     public BattleSpec withWaves(List<WaveSpec> newWaves) {
         return new BattleSpec(id, category, name, captainName, source, faction, requiresMods, kind, difficulty,
                 description, greeting, newWaves, allies, pilot, rules, credits, drops, items, prizes, unlockHulls,
-                unlockFlags, unlockSkills, heat, waveRun);
+                unlockFlags, unlockSkills, heat, waveRun, noRecovery, ridiculous);
     }
 
     /** A copy with another rule set (boss heat). */
     public BattleSpec withRules(RuleSet newRules) {
         return new BattleSpec(id, category, name, captainName, source, faction, requiresMods, kind, difficulty,
                 description, greeting, waves, allies, pilot, newRules, credits, drops, items, prizes, unlockHulls,
-                unlockFlags, unlockSkills, heat, waveRun);
+                unlockFlags, unlockSkills, heat, waveRun, noRecovery, ridiculous);
     }
 }

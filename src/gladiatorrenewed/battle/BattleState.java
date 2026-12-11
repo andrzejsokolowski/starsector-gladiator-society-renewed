@@ -33,6 +33,13 @@ public final class BattleState {
     public com.fs.starfarer.api.campaign.CargoAPI pendingLoot;
     /** Heat steps applied to this fight (boss replays). */
     public final int heatSteps;
+    /** Unique prize weapons mounted on enemy ships: weapon id to prize id. They drop when a carrier is beaten. */
+    public final Map<String, String> carriedWeapons = new java.util.LinkedHashMap<>();
+    /** Prizes no ship could carry: prize id to the wave (0-based) that has to be beaten for them. */
+    public final Map<String, Integer> loosePrizes = new java.util.LinkedHashMap<>();
+    /** Per wave: the next wave waits until no enemy ship is left (Omega ships split when destroyed). */
+    private final List<Boolean> clearAll = new ArrayList<>();
+    private final List<String> waveNames = new ArrayList<>();
 
     /** Waves that have entered the fight (1 at the start). */
     public int spawnedWaves = 1;
@@ -64,10 +71,22 @@ public final class BattleState {
         current = null;
     }
 
-    void addWave(List<FleetMemberAPI> members) {
+    void addWave(List<FleetMemberAPI> members, boolean waitForAll, String name) {
         int index = waves.size();
         waves.add(members);
+        clearAll.add(waitForAll);
+        waveNames.add(name == null ? "" : name);
         for (FleetMemberAPI m : members) waveOf.put(m, index);
+    }
+
+    /** The name of a wave in this fight (waves that came out empty are skipped, so it can differ from the spec). */
+    public String waveName(int wave) {
+        return wave >= 0 && wave < waveNames.size() ? waveNames.get(wave) : "";
+    }
+
+    /** Whether the wave after this one waits until no enemy ship is left. */
+    public boolean clearAll(int wave) {
+        return wave >= 0 && wave < clearAll.size() && clearAll.get(wave);
     }
 
     /** The wave (0-based) of an enemy member, or -1. */

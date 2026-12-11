@@ -8,12 +8,9 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.BaseCampaignEventListener;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.EngagementResultForFleetAPI;
-import com.fs.starfarer.api.campaign.econ.MarketAPI;
-import com.fs.starfarer.api.campaign.econ.SubmarketAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.combat.EngagementResultAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import com.fs.starfarer.api.impl.campaign.ids.Submarkets;
 import com.fs.starfarer.api.util.IntervalUtil;
 
 import gladiatorrenewed.Ids;
@@ -25,8 +22,7 @@ import gladiatorrenewed.content.Catalog;
 /**
  * Opens boss replays and the Abyss Pit. A boss opens when the player wins a battle (outside the arena) in which
  * one of its hulls was destroyed or disabled, or when one of its flags or skills is set (fights won before this
- * mod was installed). The Abyss Pit opens once the player has RAT's Abyssal Requiem skill and the Primordial
- * Core has been in the fleet cargo, a storage or a ship.
+ * mod was installed). The Abyss Pit opens once the player has RAT's Abyssal Requiem skill (the Primordial is beaten).
  */
 public final class Unlocks extends BaseCampaignEventListener implements EveryFrameScript {
 
@@ -43,6 +39,11 @@ public final class Unlocks extends BaseCampaignEventListener implements EveryFra
 
     public static boolean abyssOpen() {
         return Progress.has("abyss_open");
+    }
+
+    /** Ridiculous Wave Mode opens once all 25 Endless waves are beaten in one run. */
+    public static boolean ridiculousOpen() {
+        return Progress.count(Progress.ENDLESS_FULL) > 0;
     }
 
     public static boolean ratOn() {
@@ -122,29 +123,13 @@ public final class Unlocks extends BaseCampaignEventListener implements EveryFra
         return v != null;
     }
 
+    /** The Abyss Pit opens once the Primordial is beaten: RAT gives the Abyssal Requiem skill right after. */
     private static void checkAbyss() {
         if (!ratOn() || abyssOpen()) return;
-        if (!Progress.has("primordial_core_seen") && coreSeen()) Progress.mark("primordial_core_seen");
-        if (Progress.has("primordial_core_seen")
-                && Global.getSector().getPlayerStats().getSkillLevel(Ids.RAT_REQUIEM_SKILL) > 0) {
+        if (Global.getSector().getPlayerStats().getSkillLevel(Ids.RAT_REQUIEM_SKILL) > 0) {
             Progress.mark("abyss_open");
             Global.getSector().getCampaignUI().addMessage("Gladiator Society: the Abyss Pit is open in the arena.");
         }
-    }
-
-    private static boolean coreSeen() {
-        CampaignFleetAPI player = Global.getSector().getPlayerFleet();
-        if (player == null) return false;
-        if (player.getCargo().getCommodityQuantity(Ids.RAT_PRIMORDIAL_CORE) > 0) return true;
-        for (FleetMemberAPI m : player.getFleetData().getMembersListCopy()) {
-            if (m.getCaptain() != null && Ids.RAT_PRIMORDIAL_CORE.equals(m.getCaptain().getAICoreId())) return true;
-        }
-        for (MarketAPI market : Global.getSector().getEconomy().getMarketsCopy()) {
-            SubmarketAPI storage = market.getSubmarket(Submarkets.SUBMARKET_STORAGE);
-            if (storage != null && storage.getCargo() != null
-                    && storage.getCargo().getCommodityQuantity(Ids.RAT_PRIMORDIAL_CORE) > 0) return true;
-        }
-        return false;
     }
 
     // ---- the daily check (transient script, added on every load) ----

@@ -2,6 +2,7 @@ fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValu
 gsr_header_fights,Fights Header,Header,Arena fights,,,,,
 gsr_recoveryChance,Recoverable enemy ships,Int,20,,"Chance in percent that each beaten enemy ship can be recovered after an arena fight. 0: never. 100: always.",0,100,
 gsr_creditMult,Credit rewards,Double,1,,"Every arena credit reward times this. 1: normal. 2: double.",0.1,10,
+gsr_lootPercent,Salvage kept,Int,50,,"How much of the salvage from beaten ships you get after an arena fight, in percent. Arena rewards and unique prizes are not cut. 100: all of it.",0,100,
 gsr_header_waves,Waves Header,Header,Waves,,"Endless Battle and every fight with more than one wave.",,,
 gsr_waveLeft,Next wave at,Int,20,,"The next wave comes in when this much of the current wave is left, in percent of its strength. 0: only when it is beaten.",0,90,
 gsr_waveTimer,Wave time limit,Int,150,,"Seconds before the next wave comes in even when the current one still fights.",20,900,

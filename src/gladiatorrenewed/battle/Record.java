@@ -17,9 +17,10 @@ final class Record {
         BattleSpec spec = st.spec;
         if (spec.waveRun) {
             if (st.beatenWaves <= 0) return;
-            Progress.add(Progress.ENDLESS_RUNS, 1);
-            Progress.atLeast(Progress.ENDLESS_BEST, st.beatenWaves);
-            if (st.beatenWaves >= st.waveCount()) Progress.add(Progress.ENDLESS_FULL, 1);
+            boolean ridiculous = spec.category == BattleSpec.Category.RIDICULOUS;
+            Progress.add(ridiculous ? Progress.RIDICULOUS_RUNS : Progress.ENDLESS_RUNS, 1);
+            Progress.atLeast(ridiculous ? Progress.RIDICULOUS_BEST : Progress.ENDLESS_BEST, st.beatenWaves);
+            if (st.beatenWaves >= st.waveCount()) Progress.add(ridiculous ? Progress.RIDICULOUS_FULL : Progress.ENDLESS_FULL, 1);
             Progress.add(Progress.ARENA_WINS, 1);
             Progress.add(Progress.CREDITS_WON, st.creditsGiven);
             return;

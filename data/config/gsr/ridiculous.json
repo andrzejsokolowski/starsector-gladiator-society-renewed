@@ -1,0 +1,419 @@
+{
+  "factions": [],
+  "waves": [
+    {
+      "name": "The Welcome Party",
+      "carry": [
+        "sw_reflective_shield"
+      ],
+      "ships": [
+        {
+          "variant": "tesseract_Attack",
+          "flagship": true
+        },
+        {
+          "variant": "shrouded_maw_Ravenous"
+        },
+        {
+          "variant": "fabricator_unit_Type450",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "Triad Wall",
+      "requiresMod": "niko_triadShields",
+      "carry": [
+        "sw_fusionbeam"
+      ],
+      "ships": [
+        {
+          "variant": "paragon_Elite",
+          "count": 8,
+          "hullmods": [
+            "TS_triadShieldsHullmod"
+          ]
+        }
+      ],
+      "fallback": {
+        "name": "Paragon Wall",
+        "requiresMod": "tahlan",
+        "ships": [
+          {
+            "variant": "paragon_Elite",
+            "count": 8
+          },
+          {
+            "variant": "tahlan_DunScaith_standard",
+            "count": 2
+          }
+        ],
+        "fallback": {
+          "name": "Paragon Wall",
+          "ships": [
+            {
+              "variant": "paragon_Elite",
+              "count": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Superweapon Choir",
+      "carry": [
+        "sw_plasmastorm"
+      ],
+      "ships": [
+        {
+          "variant": "radiant_Standard",
+          "count": 16,
+          "captain": "core:omega_core",
+          "weapons": "superweapons"
+        }
+      ]
+    },
+    {
+      "name": "Hel's Gate",
+      "requiresMod": "tahlan",
+      "carry": [
+        "sw_bfg"
+      ],
+      "ships": [
+        {
+          "variant": "tahlan_DunScaith_dmn_heavy",
+          "count": 3,
+          "captain": "core:tahlan_archdaemoncore"
+        },
+        {
+          "variant": "tahlan_dominator_dmn_combat",
+          "count": 6,
+          "captain": "core:tahlan_archdaemoncore"
+        },
+        {
+          "variant": "tahlan_champion_dmn_brawler",
+          "count": 4,
+          "captain": "core:tahlan_archdaemoncore"
+        }
+      ],
+      "fallback": {
+        "name": "Iron Gate",
+        "ships": [
+          {
+            "variant": "onslaught_Standard",
+            "count": 6
+          },
+          {
+            "variant": "legion_Strike",
+            "count": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "Thirty Hyperions",
+      "ships": [
+        {
+          "variant": "hyperion_Strike",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "name": "The Bloom",
+      "ships": [
+        {
+          "variant": "shrouded_maw_Ravenous",
+          "count": 2
+        },
+        {
+          "variant": "shrouded_eye_Darkened",
+          "count": 4
+        },
+        {
+          "variant": "shrouded_maelstrom_Menacing",
+          "count": 2
+        },
+        {
+          "variant": "fabricator_unit_Type450",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "Seraph Host",
+      "requiresMod": "assortment_of_things",
+      "carry": [
+        "sw_supernova"
+      ],
+      "ships": [
+        {
+          "variant": "rat_gabriel_Attack",
+          "count": 4
+        },
+        {
+          "variant": "rat_sariel_Attack",
+          "count": 6
+        },
+        {
+          "variant": "rat_raguel_Attack",
+          "count": 6
+        }
+      ],
+      "fallback": {
+        "name": "Remnant Host",
+        "ships": [
+          {
+            "variant": "radiant_Standard",
+            "count": 6
+          },
+          {
+            "variant": "brilliant_Standard",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "Station Breakers",
+      "carry": [
+        "sw_clustertorpedo"
+      ],
+      "ships": [
+        {
+          "variant": "ziggurat_Experimental",
+          "count": 4
+        },
+        {
+          "variant": "tesseract_Strike",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "name": "Omega Unbound",
+      "requiresMod": "jaydeepiracy",
+      "carry": [
+        "sw_lightning_storm"
+      ],
+      "ships": [
+        {
+          "variant": "tesseract_Attack",
+          "count": 2
+        },
+        {
+          "variant": "tesseract_Strike",
+          "count": 2
+        },
+        {
+          "variant": "tesseract_Disruptor",
+          "count": 2
+        },
+        {
+          "variant": "jdp_penrose_Omega",
+          "count": 2,
+          "captain": "core:omega_core"
+        },
+        {
+          "variant": "fabricator_unit_Type450",
+          "count": 4
+        }
+      ],
+      "fallback": {
+        "name": "Omega Unbound",
+        "ships": [
+          {
+            "variant": "tesseract_Attack",
+            "count": 3
+          },
+          {
+            "variant": "tesseract_Strike",
+            "count": 3
+          },
+          {
+            "variant": "tesseract_Disruptor",
+            "count": 2
+          },
+          {
+            "variant": "facet_Attack",
+            "count": 4
+          },
+          {
+            "variant": "facet_Missile",
+            "count": 4
+          },
+          {
+            "variant": "fabricator_unit_Type450",
+            "count": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "The End",
+      "requiresMod": "jaydeepiracy",
+      "carry": [
+        "sw_positronlens"
+      ],
+      "ships": [
+        {
+          "variant": "jdp_laplacian_Demon",
+          "count": 10,
+          "captain": "core:omega_core"
+        },
+        {
+          "variant": "jdp_penrose_Omega",
+          "count": 4,
+          "captain": "core:omega_core",
+          "flagship": true
+        },
+        {
+          "variant": "fabricator_unit_Type450",
+          "count": 8
+        }
+      ],
+      "fallback": {
+        "name": "The End",
+        "ships": [
+          {
+            "variant": "tesseract_Attack",
+            "count": 4
+          },
+          {
+            "variant": "tesseract_Strike",
+            "count": 4
+          },
+          {
+            "variant": "tesseract_Disruptor",
+            "count": 2
+          },
+          {
+            "variant": "tesseract_Shieldbreaker",
+            "count": 2
+          },
+          {
+            "variant": "facet_Attack",
+            "count": 5
+          },
+          {
+            "variant": "facet_Missile",
+            "count": 5
+          },
+          {
+            "variant": "fabricator_unit_Type450",
+            "count": 8
+          }
+        ]
+      }
+    }
+  ],
+  "milestones": [
+    {
+      "wave": 1,
+      "items": [
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        },
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "items": [
+        {
+          "type": "pool",
+          "id": "superweapons_hard"
+        },
+        {
+          "type": "pool",
+          "id": "colony_items"
+        }
+      ]
+    },
+    {
+      "wave": 5,
+      "items": [
+        {
+          "type": "pool",
+          "id": "blueprints_capital"
+        },
+        {
+          "type": "pool",
+          "id": "ai_cores"
+        },
+        {
+          "type": "commodity",
+          "id": "omega_core",
+          "requiresMod": "omega_core_everywhere|astral_ascension_renewed"
+        }
+      ]
+    },
+    {
+      "wave": 7,
+      "items": [
+        {
+          "type": "pool",
+          "id": "superweapons_hard"
+        },
+        {
+          "type": "pool",
+          "id": "superweapons_hard"
+        },
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        },
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        }
+      ]
+    },
+    {
+      "wave": 10,
+      "items": [
+        {
+          "type": "pool",
+          "id": "colony_items"
+        },
+        {
+          "type": "pool",
+          "id": "colony_items"
+        },
+        {
+          "type": "pool",
+          "id": "superweapons_hard"
+        },
+        {
+          "type": "pool",
+          "id": "superweapons_hard"
+        },
+        {
+          "type": "commodity",
+          "id": "omega_core",
+          "count": 2,
+          "requiresMod": "omega_core_everywhere|astral_ascension_renewed"
+        },
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        },
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        },
+        {
+          "type": "pool",
+          "id": "omega_weapons"
+        }
+      ]
+    }
+  ],
+  "creditsPerWaveSquared": 50000,
+  "finalCredits": 5000000,
+  "drops": []
+}

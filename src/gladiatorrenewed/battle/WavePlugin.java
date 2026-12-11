@@ -38,6 +38,8 @@ public final class WavePlugin extends BaseEveryFrameCombatPlugin {
     private final float[] strength;
     private CombatEngineAPI engine;
     private float sinceSpawn;
+    /** Seconds since a hold-until-clear wave's own ships were all beaten (-1: not yet). */
+    private float sinceWaveDown = -1f;
     private boolean announced;
     private boolean holdingEnd;
     /** The player is out of a fight that is not a wave run: no more waves come in. */
@@ -87,7 +89,23 @@ public final class WavePlugin extends BaseEveryFrameCombatPlugin {
             if (!released && st.spawnedWaves < st.waveCount()) {
                 int current = st.spawnedWaves - 1;
                 float left = strengthLeft(current, beaten);
-                if (left <= strength[current] * Settings.waveLeft + 0.01f || sinceSpawn >= Settings.waveTimer) spawnNext();
+                boolean ready;
+                if (st.clearAll(current)) {
+                    // Omega ships split into smaller ones when destroyed: the next wave waits for the last of them.
+                    // A leftover that cannot be reached would hold the run forever, so after the wave's own ships
+                    // are gone it waits three wave time limits at most.
+                    if (left > 0.01f) {
+                        sinceWaveDown = -1f;
+                        ready = false;
+                    } else {
+                        if (sinceWaveDown < 0f) sinceWaveDown = 0f;
+                        sinceWaveDown += amount;
+                        ready = !enemyLeft(current) || sinceWaveDown >= Settings.waveTimer * 3f;
+                    }
+                } else {
+                    ready = left <= strength[current] * Settings.waveLeft + 0.01f || sinceSpawn >= Settings.waveTimer;
+                }
+                if (ready) spawnNext();
             } else if (holdingEnd) {
                 release();
             }
@@ -125,8 +143,7 @@ public final class WavePlugin extends BaseEveryFrameCombatPlugin {
     }
 
     private String waveName(int index) {
-        String name = index >= 0 && st.spec.waves.size() > index ? st.spec.waves.get(index).name : null;
-        return name == null ? "" : name;
+        return st.waveName(index);
     }
 
     private void message(String head, String tail) {
@@ -169,10 +186,27 @@ public final class WavePlugin extends BaseEveryFrameCombatPlugin {
         return sum;
     }
 
+    /**
+     * Whether an enemy ship (not a fighter, drone, module or escape pod) is still fighting that is not part of a
+     * later wave: ships of this wave or earlier ones, and ships the battle made (Omega shards, Threat spawns).
+     */
+    private boolean enemyLeft(int wave) {
+        for (ShipAPI ship : engine.getShips()) {
+            if (ship.getOwner() != 1 || ship.isFighter() || ship.isDrone() || ship.isStationModule() || ship.isShuttlePod()) continue;
+            if (!ship.isAlive() || ship.isHulk()) continue;
+            FleetMemberAPI m = ship.getFleetMember();
+            if (st.waveOf(m) > wave) continue;
+            return true;
+        }
+        return false;
+    }
+
     private void updateBeaten(Set<FleetMemberAPI> beaten) {
         int count = 0;
         for (int i = 0; i < st.spawnedWaves; i++) {
             if (strengthLeft(i, beaten) > 0f) break;
+            // A hold-until-clear wave counts once nothing of it is left, or once the next wave came in anyway.
+            if (st.clearAll(i) && st.spawnedWaves <= i + 1 && enemyLeft(i)) break;
             count++;
         }
         if (count > st.beatenWaves) {
@@ -205,6 +239,7 @@ public final class WavePlugin extends BaseEveryFrameCombatPlugin {
         }
         st.spawnedWaves++;
         sinceSpawn = 0f;
+        sinceWaveDown = -1f;
         message("Wave " + st.spawnedWaves + " of " + st.waveCount(), waveName(index));
         if (st.spawnedWaves >= st.waveCount()) release();
     }

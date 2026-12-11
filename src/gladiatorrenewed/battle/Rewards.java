@@ -34,8 +34,8 @@ public final class Rewards {
     public static int credits(BattleState st) {
         int base;
         if (st.spec.waveRun) {
-            EndlessConfig endless = Catalog.endless();
-            base = endless == null ? 0 : endless.creditsFor(st.beatenWaves);
+            EndlessConfig run = Catalog.waveRun(st.spec.category);
+            base = run == null ? 0 : run.creditsFor(st.beatenWaves);
         } else {
             base = st.spec.credits;
         }
@@ -56,12 +56,17 @@ public final class Rewards {
         }
         List<ItemEntry> items = new ArrayList<>(st.spec.items);
         List<String> prizes = new ArrayList<>(st.spec.prizes);
-        if (st.spec.waveRun && Catalog.endless() != null) {
-            for (EndlessConfig.Milestone m : Catalog.endless().milestones) {
+        EndlessConfig run = st.spec.waveRun ? Catalog.waveRun(st.spec.category) : null;
+        if (run != null) {
+            for (EndlessConfig.Milestone m : run.milestones) {
                 if (m.wave > st.beatenWaves) continue;
                 items.addAll(m.items);
                 prizes.addAll(m.prizes);
             }
+        }
+        // Prize weapons no ship could carry: given for beating the wave that should have carried them.
+        for (java.util.Map.Entry<String, Integer> e : st.loosePrizes.entrySet()) {
+            if (!st.spec.waveRun || st.beatenWaves > e.getValue()) prizes.add(e.getKey());
         }
         for (ItemEntry item : items) {
             if (random.nextFloat() > item.chance) continue;
@@ -74,6 +79,20 @@ public final class Rewards {
                 Progress.mark("prize:" + id);
                 st.rewardLines.add("Unique prize won: " + prize.name);
             }
+        }
+    }
+
+    /**
+     * Unique prize weapons in the loot (dropped by the ships that carried them, or from a reward pool): each counts
+     * as won the first time, which completes its achievement.
+     */
+    public static void claimDroppedPrizes(BattleState st, CargoAPI loot) {
+        if (loot == null) return;
+        for (Prize prize : Catalog.prizes().values()) {
+            if (prize.item == null || !"weapon".equals(prize.item.type)) continue;
+            if (Progress.has("prize:" + prize.id) || loot.getNumWeapons(prize.item.id) <= 0) continue;
+            Progress.mark("prize:" + prize.id);
+            st.rewardLines.add("Unique prize won: " + prize.name);
         }
     }
 

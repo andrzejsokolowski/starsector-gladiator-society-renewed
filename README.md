@@ -19,19 +19,23 @@ existing save. Dock at the Gladiator Society Arena station and pick "Enter the a
   opens once you have beaten the real boss in your campaign. Replays can be fought again and again and drop
   what the real boss drops. With Rule Book - Renewed, each win makes the next replay of that boss a little
   harder.
-- **Endless Battle**: one battle, 25 waves. A wave comes in when the one before it is nearly beaten. Retreat
-  whenever you like: the run counts as a win, you recover your disabled ships and you are paid for the highest
-  wave you beat. All 25 waves pay 1,000,000 credits.
+- **Endless Battle**: one battle, 25 waves. A wave comes in when the one before it is nearly beaten; after an
+  Omega wave, only when the last Omega ship is gone. Strong factions come late, boss ships join some waves as
+  guests. Retreat whenever you like: the run counts as a win, you recover your disabled ships and you are paid
+  for the highest wave you beat. All 25 waves pay 1,000,000 credits.
+- **Ridiculous Wave Mode**: opens after all 25 Endless waves. Ten hand-made waves where every enemy carries
+  Omega, Threat and abyssal weapons, 4 or 5 S-mods and an Omega core, a daemon core or a level 12 officer.
 - **Fleet Battles**: large hand-made battles, some with allied ships on your side.
 - **Abyss Pit** (needs Random Assortment of Things): fights against abyssal fleets. Opens after you beat the
-  Primordial in the abyss and hold its Primordial Core.
+  Primordial in the abyss.
 
-Beaten enemy ships can be recovered 20% of the time (setting).
+Arena fights give no experience. Beaten enemy ships can be recovered 20% of the time (setting), never bosses,
+Omega and other one-of-a-kind ships. You keep half of the salvage from beaten ships (setting).
 
 ## Prizes
 
 Unique prizes are won once per campaign: the Night Fury, Samurai and Cosmic Paragon, weapons from Superweapons
-Arsenal (when installed) and colony items.
+Arsenal (when installed; enemy ships carry them and drop them when beaten) and colony items.
 
 ## Other mods
 
@@ -44,8 +48,8 @@ Arsenal (when installed) and colony items.
 
 ## Settings
 
-With LunaLib: recovery chance, credit rewards, when the next wave comes in, every boss open from the start,
-and how much harder bosses get after each win.
+With LunaLib: recovery chance, credit rewards, salvage kept, when the next wave comes in, every boss open from
+the start, and how much harder bosses get after each win.
 
 ## Requirements
 

@@ -47,4 +47,8 @@ public final class GroupEntry {
     public GroupEntry withFaction(String newFaction) {
         return new GroupEntry(newFaction, points, quality, core, coreShare, fleetType, officerLevelBonus, smods, maxShips);
     }
+
+    public GroupEntry withFactionAndPoints(String newFaction, float newPoints) {
+        return new GroupEntry(newFaction, newPoints, quality, core, coreShare, fleetType, officerLevelBonus, smods, maxShips);
+    }
 }

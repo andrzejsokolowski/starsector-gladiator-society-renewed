@@ -50,6 +50,8 @@ public final class FleetBuilder {
                 continue;
             }
             ownVariant(member);
+            Refit.addHullMods(member.getVariant(), entry.hullmods);
+            Refit.addSMods(member.getVariant(), entry.smods, random);
             PersonAPI captain = captain(entry.captain, entry.personality, factionId, member, random);
             if (captain != null) member.setCaptain(captain);
             if (entry.name != null) member.setShipName(entry.name);
