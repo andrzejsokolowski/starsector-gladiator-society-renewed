@@ -3,8 +3,8 @@
 	"changelogURL":"https://raw.githubusercontent.com/andrzejsokolowski/starsector-gladiator-society-renewed/main/changelog.txt",
 	"modName":"Gladiator Society - Renewed",
 	"modVersion": {
-		"major":1,
-		"minor":1,
+		"major":2,
+		"minor":0,
 		"patch":0
 	},
 	"starsectorVersion":"0.98.5a-RC10",

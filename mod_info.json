@@ -3,7 +3,7 @@
   "name": "Gladiator Society - Renewed",
   "author": "Oddisz",
   "utility": "false",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "An arena station near the core worlds. Fight bounties, replay boss fights you have already won, survive 25 waves in one battle, and win credits, loot and unique prizes. Remake of Gladiator Society by Snrasha.",
   "gameVersion": "0.98.5a-RC10",
   "jars": ["jars/GladiatorSocietyRenewed.jar"],

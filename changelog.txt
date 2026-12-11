@@ -1,3 +1,19 @@
+Version 2.0.0 (2026-12-11)
+- Same content as 1.1.0, released as 2.0.0 for the size of the update.
+- New: Ridiculous Wave Mode, 10 hand-made waves that open after you beat all 25 Endless Battle waves. Every enemy carries Omega, Threat and abyssal weapons (and Superweapons Arsenal weapons), 4 or 5 S-mods, and an Omega core, a daemon core or a level 12 reckless officer.
+- Superweapons Arsenal prizes are now mounted on one or two enemy ships and drop when you beat those ships.
+- Endless Battle: wave 24 is now a Tesseract with two Laplacians and wave 25 two Penroses (JaydeePiracy); four Tesseracts moved to wave 23.
+- Endless Battle: after an Omega wave, the next wave waits until the last Omega ship and its shards are gone.
+- Endless Battle: strong factions (Legio Infernalis with its daemons, Blade Breakers, Knights of Ludd, Remnant and others) only come in later waves, weak ones only in early waves.
+- Endless Battle: boss ships from the Boss Replays join some waves as guests.
+- Arena fights no longer give experience.
+- Salvage from beaten arena ships is halved (setting "Salvage kept"); arena rewards are not cut.
+- Bosses, Omega, Threat, Dweller and daemon ships, the Penrose and the arena's own unique ships can no longer be recovered.
+- Fight pages and the Endless Battle page no longer name the prizes.
+- Abyss Pit opens once the Primordial is beaten; the Primordial Core is no longer needed.
+- Achievements: most renamed to movie and game quotes; colony item prizes no longer have achievements; prize achievements give 1 career point instead of 2.
+- Two new achievements for Ridiculous Wave Mode.
+
 Version 1.1.0 (2026-12-11)
 - New: Ridiculous Wave Mode, 10 hand-made waves that open after you beat all 25 Endless Battle waves. Every enemy carries Omega, Threat and abyssal weapons (and Superweapons Arsenal weapons), 4 or 5 S-mods, and an Omega core, a daemon core or a level 12 reckless officer.
 - Superweapons Arsenal prizes are now mounted on one or two enemy ships and drop when you beat those ships.
