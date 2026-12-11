@@ -1,3 +1,6 @@
+Version 2.0.1 (2026-12-11)
+- Boss ships, the Penrose, Laplacians, daemon ships, Ridiculous Wave Mode ships and the arena's own ships can be recovered again at the normal chance (20% by default). Ships carrying a superweapon prize, and ships the base game never lets you recover, stay unrecoverable.
+
 Version 2.0.0 (2026-12-11)
 - Same content as 1.1.0, released as 2.0.0 for the size of the update.
 - New: Ridiculous Wave Mode, 10 hand-made waves that open after you beat all 25 Endless Battle waves. Every enemy carries Omega, Threat and abyssal weapons (and Superweapons Arsenal weapons), 4 or 5 S-mods, and an Omega core, a daemon core or a level 12 reckless officer.

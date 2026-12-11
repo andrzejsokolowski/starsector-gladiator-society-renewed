@@ -213,8 +213,7 @@ public final class ArenaDialog implements InteractionDialogPlugin, ArenaBattle.R
         if (spec.credits > 0) {
             text.addPara("Purse: %s", hl, Misc.getDGSCredits(spec.credits * gladiatorrenewed.Settings.creditMult));
         }
-        text.addPara("Enemy ships beaten in an arena fight can be recovered %s of the time"
-                + (spec.category == BattleSpec.Category.BOSS ? ", never the boss's own ships." : "."), hl,
+        text.addPara("Enemy ships beaten in an arena fight can be recovered %s of the time.", hl,
                 Math.round(gladiatorrenewed.Settings.recoveryChance * 100f) + "%");
         options.addOption("Fight", FIGHT);
         options.addOption("Back", BACK_TO_LIST);

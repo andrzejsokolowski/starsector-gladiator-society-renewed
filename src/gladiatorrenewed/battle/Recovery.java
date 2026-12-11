@@ -13,30 +13,14 @@ import com.fs.starfarer.api.campaign.FleetEncounterContextPlugin.DataForEncounte
 import com.fs.starfarer.api.campaign.FleetEncounterContextPlugin.FleetMemberData;
 import com.fs.starfarer.api.campaign.FleetEncounterContextPlugin.Status;
 import com.fs.starfarer.api.campaign.econ.CommoditySpecAPI;
-import com.fs.starfarer.api.combat.ShipHullSpecAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.FleetEncounterContext;
 
-import gladiatorrenewed.content.Catalog;
-
-/** What the player keeps from beaten arena ships: which can be recovered, and how much salvage is left. */
+/** How much salvage the player keeps from beaten arena ships. */
 final class Recovery {
 
     private Recovery() {}
-
-    /**
-     * Ships that are never recoverable in the arena (arena.json): Omega, Threat, the Dweller, daemons, the arena's
-     * own unique ships and other one-of-a-kind hulls, by hull tag or hull id (own id or base hull id).
-     */
-    static boolean never(FleetMemberAPI m) {
-        ShipHullSpecAPI hull = m.getHullSpec();
-        if (hull == null) return false;
-        if (Catalog.neverRecoverHulls().contains(hull.getHullId())) return true;
-        if (hull.getBaseHullId() != null && Catalog.neverRecoverHulls().contains(hull.getBaseHullId())) return true;
-        for (String tag : Catalog.neverRecoverHullTags()) if (hull.hasTag(tag)) return true;
-        return false;
-    }
 
     /**
      * Cuts the salvage from beaten enemy ships to {@code share} of every stack (a fraction rounds up by chance).

@@ -31,8 +31,10 @@ Decisions (author, 2026-12-10):
   Superweapons Arsenal weapons, 4 or 5 S-mods, an Omega core, archdaemon core or level 12 reckless officer;
   no wave stronger than wave 10), Fleet Battles (hand-made, some with allied NPC ships), Abyss Pit (RAT
   abyssal fleets; opens once the Primordial is beaten, nothing else).
-- Enemy ships beaten in the arena can be recovered 20% of the time (setting), never bosses, Omega, Threat,
-  Dweller, daemons, the Penrose or the arena's own ships. No entry fee. No XP from any arena fight (author,
+- Every enemy ship beaten in the arena can be recovered 20% of the time (setting): bosses, the Penrose,
+  daemons, Ridiculous ships and the arena's own ships included ("I wanted them to be able to be", author,
+  2026-12-11, after 1.1.0 blocked them). Only superweapon carriers never (their prize must drop), plus what the
+  game itself never lets anyone recover (Tesseracts, Threat, Dweller). No entry fee. No XP from any arena fight (author,
   2026-12-11: "This is not an XP farming mod"). Salvage from beaten ships is cut to 50% (setting).
 - Endless: after an Omega wave the next wave waits until no enemy ship is left (fighters may stay). Strong
   factions only late (Legio Infernalis from wave 12 with its daemons), weak ones only early; boss flagships
@@ -83,9 +85,9 @@ any fight whose mod or ship variant is missing (`Catalog.problem`, logged).
   destroyed or disabled is removed from the source fleet, the combined fleet and the battle's member source map,
   then `endCombat(1.5f, PLAYER)`. `FleetEncounterContext.clearNoSourceMembers` drops them from the result, so the
   outcome is a total win: loot, and the player recovers disabled ships.
-- Recovery: each enemy member gets its own variant copy; every member that misses the roll, every ship listed in
-  a Boss Replay, every `noRecover` ship and every hull matched by `data/config/gsr/arena.json` (hull tags and
-  ids) is tagged `VARIANT_UNBOARDABLE`.
+- Recovery: each enemy member gets its own variant copy; every member that misses the roll, every prize
+  carrier and every `noRecover` ship (a fight-file flag, unused now) is tagged `VARIANT_UNBOARDABLE`. Hulls the
+  game marks UNBOARDABLE stay unrecoverable on their own.
 - No XP: `battle/ArenaEncounter` is the vanilla dialog with its `context` field swapped for a
   `FleetEncounterContext` whose `gainXP()` does nothing (no player, officer or new-officer XP).
 - Salvage: `Recovery.trim` cuts the post-battle salvage to the "Salvage kept" share before the arena's own

@@ -29,8 +29,8 @@ existing save. Dock at the Gladiator Society Arena station and pick "Enter the a
 - **Abyss Pit** (needs Random Assortment of Things): fights against abyssal fleets. Opens after you beat the
   Primordial in the abyss.
 
-Arena fights give no experience. Beaten enemy ships can be recovered 20% of the time (setting), never bosses,
-Omega and other one-of-a-kind ships. You keep half of the salvage from beaten ships (setting).
+Arena fights give no experience. Beaten enemy ships, bosses included, can be recovered 20% of the time
+(setting). You keep half of the salvage from beaten ships (setting).
 
 ## Prizes
 

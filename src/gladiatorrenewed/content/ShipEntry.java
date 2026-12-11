@@ -55,8 +55,8 @@ public final class ShipEntry {
                 Json.str(o, "weapons", null));
     }
 
-    /** One of this ship as an Endless guest: never the flagship, never recoverable. */
+    /** One of this ship as an Endless guest: never the flagship. */
     public ShipEntry asGuest() {
-        return new ShipEntry(variant, 1, captain, personality, name, false, smods, true, hullmods, weapons);
+        return new ShipEntry(variant, 1, captain, personality, name, false, smods, noRecover, hullmods, weapons);
     }
 }

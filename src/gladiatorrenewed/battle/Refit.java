@@ -250,7 +250,6 @@ final class Refit {
         }
         v.autoGenerateWeaponGroups();
         addSMods(v, 4 + random.nextInt(2), random);
-        v.addTag(Tags.VARIANT_UNBOARDABLE);
         boolean named = entry != null && entry.captain != null && !"none".equals(entry.captain);
         if (!named) {
             PersonAPI captain = ridiculousCaptain(m, random);

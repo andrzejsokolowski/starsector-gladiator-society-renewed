@@ -34,8 +34,6 @@ public final class Catalog {
     private static Map<String, Prize> prizes = Collections.emptyMap();
     private static Map<String, List<ItemEntry>> pools = Collections.emptyMap();
     private static List<String> heatLadder = Collections.emptyList();
-    private static List<String> neverRecoverHullTags = Collections.emptyList();
-    private static List<String> neverRecoverHulls = Collections.emptyList();
 
     private Catalog() {}
 
@@ -48,7 +46,6 @@ public final class Catalog {
         ridiculous = loadWaveRun("ridiculous.json");
         loadPrizes();
         loadHeat();
-        loadArena();
         LOG.info("Gladiator Society - Renewed: " + bounties.size() + " bounties, " + bosses.size() + " bosses, "
                 + fleetBattles.size() + " fleet battles, " + abyss.size() + " abyss fights, "
                 + (endless == null ? 0 : endless.waves.size()) + " endless waves, "
@@ -61,8 +58,6 @@ public final class Catalog {
     public static List<BattleSpec> abyss() { return abyss; }
     public static EndlessConfig endless() { return endless; }
     public static EndlessConfig ridiculous() { return ridiculous; }
-    public static List<String> neverRecoverHullTags() { return neverRecoverHullTags; }
-    public static List<String> neverRecoverHulls() { return neverRecoverHulls; }
 
     /** The run config of a wave-run category (Endless or Ridiculous), or null. */
     public static EndlessConfig waveRun(BattleSpec.Category category) {
@@ -175,11 +170,6 @@ public final class Catalog {
         return new WaveSpec(name, kept, use.groups, wave.carry, wave.clearAll || use.clearAll, null, null);
     }
 
-    private static void loadArena() {
-        JSONObject root = read("arena.json");
-        neverRecoverHullTags = root == null ? Collections.<String>emptyList() : Collections.unmodifiableList(Json.strings(root, "neverRecoverHullTags"));
-        neverRecoverHulls = root == null ? Collections.<String>emptyList() : Collections.unmodifiableList(Json.strings(root, "neverRecoverHulls"));
-    }
 
     private static void loadPrizes() {
         JSONObject root = read("prizes.json");

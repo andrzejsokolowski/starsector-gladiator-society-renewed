@@ -73,8 +73,7 @@ public final class ArenaBattle {
             Map<FleetMemberAPI, ShipEntry> entryOf = new IdentityHashMap<>();
             for (ShipEntry ship : wave.ships) {
                 List<FleetMemberAPI> made = FleetBuilder.members(ship, faction.getId(), random);
-                // Bosses and their named ships never join the player's fleet.
-                if (ship.noRecover || spec.category == BattleSpec.Category.BOSS) noRecover.addAll(made);
+                if (ship.noRecover) noRecover.addAll(made);
                 for (FleetMemberAPI m : made) entryOf.put(m, ship);
                 members.addAll(made);
             }
@@ -108,7 +107,10 @@ public final class ArenaBattle {
                 m.getRepairTracker().setCR(m.getRepairTracker().getMaxCR());
                 if (!firstWave) m.getRepairTracker().setMothballed(true);
                 if (m.getHullSpec().hasTag("omega")) waitForAll = true;
-                if (spec.noRecovery || noRecover.contains(m) || Recovery.never(m) || random.nextFloat() >= Settings.recoveryChance) {
+                // Every enemy can be recovered at the setting's chance (bosses, Omega and Ridiculous ships too; the
+                // game itself still refuses hulls it never lets anyone recover). Prize carriers never: their prize
+                // has to drop.
+                if (spec.noRecovery || noRecover.contains(m) || random.nextFloat() >= Settings.recoveryChance) {
                     FleetBuilder.unboardable(m);
                 }
             }

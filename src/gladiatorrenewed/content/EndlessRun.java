@@ -68,7 +68,7 @@ public final class EndlessRun {
                 Collections.<ShipEntry>emptyList(), Collections.<ShipEntry>emptyList(), null, 0,
                 config.drops, Collections.<ItemEntry>emptyList(), Collections.<String>emptyList(),
                 Collections.<String>emptyList(), Collections.<String>emptyList(), Collections.<String>emptyList(),
-                false, true, ridiculous, ridiculous);
+                false, true, false, ridiculous);
     }
 
     /** A faction allowed at this wave, not the same as the last wave's when there is a choice. */
